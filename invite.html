@@ -194,8 +194,10 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
  const force=new URLSearchParams(location.search).get("os");
  const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
  const win=force?force==="windows":!mob&&((navigator.userAgentData&&navigator.userAgentData.platform==="Windows")||/Windows NT/.test(navigator.userAgent));
- if(!win)return;
  const SETUP="https://github.com/jungdjh/audie-updates/releases/download/windows-beta/Audie-win-Setup.exe";
+ // Mac view (not phones or tablets): the matching way back to Windows (David 12/7: "Keep it and add the Windows link").
+ const tablet=navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)&&!matchMedia("(pointer:fine)").matches;
+ if(!win){if(!mob&&!tablet)document.getElementById("req").insertAdjacentHTML("afterend",'<div class="alt-os">On Windows? <a href="'+SETUP+'">Get Audie for Windows</a></div>');return}
  const MAC="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip";
  const ICON='<svg class="ico-win" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="0" width="7.4" height="7.4"/><rect x="8.6" y="0" width="7.4" height="7.4"/><rect x="0" y="8.6" width="7.4" height="7.4"/><rect x="8.6" y="8.6" width="7.4" height="7.4"/></svg>';
  const $=s=>document.querySelector(s);
