@@ -4,23 +4,30 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Audie: Meetings, Ready for Claude</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<meta name="description" content="Audie records your meetings and transcribes them on your computer. Claude writes the summary. Free while in testing.">
+<!-- Fonts load without holding up the first paint; size-matched Arial stands in until they arrive, so nothing moves (audit 12/7). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="icon-apricot.png">
 <meta property="og:title" content="Audie for Mac: meetings, ready for Claude">
 <meta property="og:description" content="Recorded and transcribed on your Mac. Claude writes the summary.">
 <style>
+@font-face { font-family:"Inter Fallback"; src:local("Arial"),local("ArialMT"); size-adjust:106.8%; ascent-override:90.8%; descent-override:22.5%; line-gap-override:0%; }
+@font-face { font-family:"Space Grotesk Fallback"; font-weight:700; src:local("Arial Bold"),local("Arial-BoldMT"); size-adjust:101.6%; ascent-override:96.5%; descent-override:28.5%; line-gap-override:0%; }
 :root { --paper:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --gray:#6E6E73; --line:#E3E3E8;
-  --acc:#C2571A; --acc-ink:#AD5A1F; --glow:rgba(251,140,60,.30); --panel:#FFEEDD; }
+  --acc:#B9521A; --acc-ink:#AD5A1F; --glow:rgba(251,140,60,.30); --panel:#FFEEDD; }
 * { box-sizing:border-box; }
 :root { color-scheme:light; }  /* always light, even when the Mac is in dark mode (David 12/3). Same grays as the email. */
 html { background:var(--paper); overflow-x:clip; }
-body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.55 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; text-align:center; }
+body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.55 Inter,"Inter Fallback",-apple-system,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; text-align:center; }
 .col { max-width:980px; margin:0 auto; padding:0 16px; }
 .top { display:flex; align-items:center; justify-content:space-between; max-width:980px; margin:0 auto; padding:22px 16px; }
-.brand { display:flex; align-items:center; gap:10px; font:700 24px/1 "Space Grotesk",Arial,sans-serif; letter-spacing:-.6px; color:var(--ink); text-decoration:none; }
+.brand { display:flex; align-items:center; gap:10px; font:700 24px/1 "Space Grotesk","Space Grotesk Fallback",Arial,sans-serif; letter-spacing:-.6px; color:var(--ink); text-decoration:none; }
 .brand img { width:32px; height:32px; border-radius:8px; }
 .top .dl { font-size:15px; font-weight:600; color:var(--acc-ink); text-decoration:none; }
-h1, h2 { font-family:"Space Grotesk",Arial,sans-serif; font-weight:700; margin:0; }
+h1, h2 { font-family:"Space Grotesk","Space Grotesk Fallback",Arial,sans-serif; font-weight:700; margin:0; }
 h1 { font-size:clamp(44px,7.4vw,80px); line-height:1.02; letter-spacing:-.035em; }
 h2 { font-size:clamp(34px,5.2vw,56px); line-height:1.05; letter-spacing:-.03em; }
 .lead { max-width:640px; margin:22px auto 0; font-size:clamp(18px,2.1vw,22px); color:var(--gray); }
@@ -33,14 +40,16 @@ p.copy { max-width:600px; margin:20px auto 0; color:var(--gray); }
    finished lines stream out on the left. Full bleed. David 12/3. */
 .ribbon { position:relative; width:100vw; margin:28px 0 0 calc(50% - 50vw); height:120px; overflow:hidden;
   mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
-.ribbon .left { position:absolute; inset:0 50% 0 0; overflow:hidden; }
+.ribbon .left { position:absolute; inset:0 50% 0 0; overflow:hidden;
+  /* words fade out before the button, so they never run into it (audit 12/7) */
+  mask-image:linear-gradient(90deg,#000 calc(100% - 240px),transparent calc(100% - 165px)); -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 240px),transparent calc(100% - 165px)); }
 .ribbon .in { position:absolute; top:50%; left:50%; right:0; transform:translateY(-50%); display:flex; align-items:center; gap:5px; padding-left:120px; height:40px; overflow:hidden; }
 .ribbon .in b { flex:none; width:3px; border-radius:3px; background:#D0613E; opacity:.55; height:34px; transform-origin:50% 50%; will-change:transform; }
 .stream { position:absolute; top:50%; left:100%; display:flex; gap:56px; white-space:nowrap; transform:translate(0,-50%); font-size:21px; font-weight:500; letter-spacing:-.015em; color:var(--ink); will-change:transform; }
 .stream b { font-weight:600; margin-right:8px; }
 .stream .c1 { color:#185FA5; } .stream .c2 { color:#0F6E56; } .stream .c3 { color:#993556; } .stream .c0 { color:#6E6E73; }
 .pill { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; margin:0; box-shadow:0 0 0 14px #fff,0 10px 30px rgba(173,90,31,.28); }
-@media (max-width:640px) { .stream { font-size:17px; } .ribbon { height:104px; margin-top:20px; } }
+@media (max-width:640px) { .ribbon .left { mask-image:linear-gradient(90deg,#000 calc(100% - 180px),transparent calc(100% - 142px)); -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 180px),transparent calc(100% - 142px)); } .stream { font-size:17px; } .ribbon { height:104px; margin-top:20px; } }
 
 /* Audie runs along the ribbon: on the words, over the button, on the waves. David 12/3. */
 .stage { position:relative; margin-top:56px; }
@@ -58,6 +67,14 @@ p.copy { max-width:600px; margin:20px auto 0; color:var(--gray); }
 /* Full-width bands, alternating white and Apple gray to match the email (David 12/3) */
 .band { position:relative; box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax); background:var(--bg); }
 .band.w { --bg:#FFFFFF; } .band.g { --bg:#F5F5F7; }
+/* Every other section turns around on wide screens: headline left, words right, picture below.
+   Breaks the run of five identical centered blocks (audit 12/7). Phones keep one column. */
+@media (min-width:900px) {
+  .block.split { display:grid; grid-template-columns:1.2fr 1fr; column-gap:56px; align-items:end; text-align:left; }
+  .block.split h2 { order:1; margin:0; font-size:clamp(36px,4.4vw,50px); text-wrap:pretty; }
+  .block.split p.copy { order:2; margin:0; max-width:none; text-wrap:pretty; }
+  .block.split .shot { order:3; grid-column:1 / -1; width:100%; margin-top:44px; }
+}
 
 .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:26px; }
 .chips span { font-size:15px; font-weight:500; padding:8px 16px; border-radius:999px; background:var(--card); border:1px solid var(--line); }
@@ -70,10 +87,10 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
 .close h2 { margin-top:28px; }
 .bar { display:block; width:680px; max-width:100%; height:auto; margin:28px auto 0; }
 .ask { max-width:560px; margin:56px auto 0; text-align:left; }
-.ask h3 { font:600 13px Inter,Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); margin:0 0 12px; text-align:center; }
+.ask h3 { font:600 13px Inter,"Inter Fallback",Arial,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); margin:0 0 12px; text-align:center; }
 .ask ol { list-style:none; margin:0; padding:0; counter-reset:a; }
 .ask li { counter-increment:a; display:flex; gap:16px; align-items:baseline; padding:14px 0; border-top:1px solid var(--line); }
-.ask li::before { content:"0" counter(a); font:600 15px "Space Grotesk",Arial,sans-serif; color:var(--acc-ink); }
+.ask li::before { content:"0" counter(a); font:600 15px "Space Grotesk","Space Grotesk Fallback",Arial,sans-serif; color:var(--acc-ink); }
 .fine { max-width:760px; margin:0 auto; padding:40px 16px 64px; font-size:13px; line-height:1.6; color:var(--gray); text-align:left; }
 .fine p { margin:0 0 10px; }
 .fine a { color:inherit; }
@@ -115,31 +132,31 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
       </section>
 
   <section class="block col band g">
-    <div class="shot"><picture><source media="(max-width:600px)" srcset="screen-3-m.png" width="1160" height="928"><img src="screen-3.png" width="1840" height="884" alt="A Claude chat: asked to record the weekly sync with Audie, Claude starts it, then stops it."></picture></div>
+    <div class="shot"><picture><source type="image/webp" media="(max-width:600px)" srcset="screen-3-m.webp" width="1160" height="928"><source media="(max-width:600px)" srcset="screen-3-m.png" width="1160" height="928"><source type="image/webp" srcset="screen-3.webp"><img src="screen-3.png" loading="lazy" decoding="async" width="1840" height="884" alt="A Claude chat: asked to record the weekly sync with Audie, Claude starts it, then stops it."></picture></div>
     <h2>Just ask Claude.</h2>
     <p class="copy">No separate app to learn. Just ask Claude to record the meeting with Audie. Claude starts it, stops it and does the rest. Works through Claude Code.</p>
   </section>
 
-  <section class="block col band w">
-    <div class="shot"><picture><source media="(max-width:600px)" srcset="screen-6-m.png" width="1160" height="1080"><img src="screen-6.png" width="1840" height="966" alt="Claude reads the calendar invite and sets Audie up with four people and two words to listen for, then suggests questions."></picture></div>
+  <section class="block split col band w">
+    <div class="shot"><picture><source type="image/webp" media="(max-width:600px)" srcset="screen-6-m.webp" width="1160" height="1080"><source media="(max-width:600px)" srcset="screen-6-m.png" width="1160" height="1080"><source type="image/webp" srcset="screen-6.webp"><img src="screen-6.png" loading="lazy" decoding="async" width="1840" height="966" alt="Claude reads the calendar invite and sets Audie up with four people and two words to listen for, then suggests questions."></picture></div>
     <h2>Claude preps Audie<br>for the call.</h2>
     <p class="copy">Before the meeting, Claude reads the invite (and related email, if it can see your mail), then sets Audie up with who's coming and the words to listen for. It suggests a few questions too.</p>
   </section>
 
   <section class="block col band g">
-    <div class="shot hi"><picture><source media="(max-width:600px)" srcset="screen-5-m.png" width="1218" height="915"><img data-top=".1362" data-top-m=".0315" src="screen-5.png" width="2429" height="1411" alt="Audie's live transcript with a Claude chat on top, answering what Jun just said and suggesting a question about pricing."></picture></div>
+    <div class="shot hi"><picture><source type="image/webp" media="(max-width:600px)" srcset="screen-5-m.webp" width="1218" height="915"><source media="(max-width:600px)" srcset="screen-5-m.png" width="1218" height="915"><source type="image/webp" srcset="screen-5.webp"><img data-top=".1362" data-top-m=".0315" src="screen-5.png" loading="lazy" decoding="async" width="2429" height="1411" alt="Audie's live transcript with a Claude chat on top, answering what Jun just said and suggesting a question about pricing."></picture></div>
     <h2>Audie transcribes live.<br>Claude keeps up.</h2>
     <p class="copy">Audie writes the meeting down as it happens, and Claude reads the live transcript. Ask what was just said, or what to ask next, while the meeting is still going.</p>
   </section>
 
-  <section class="block col band w">
-    <div class="shot"><picture><source media="(max-width:600px)" srcset="screen-2-m.png" width="1160" height="1473"><img src="screen-2.png" width="2120" height="1400" alt="Audie recording. Asked mid-meeting, Claude names Speaker 3 as Alex and adds Zentra as a custom word."></picture></div>
+  <section class="block split col band w">
+    <div class="shot"><picture><source type="image/webp" media="(max-width:600px)" srcset="screen-2-m.webp" width="1160" height="1473"><source media="(max-width:600px)" srcset="screen-2-m.png" width="1160" height="1473"><source type="image/webp" srcset="screen-2.webp"><img src="screen-2.png" loading="lazy" decoding="async" width="2120" height="1400" alt="Audie recording. Asked mid-meeting, Claude names Speaker 3 as Alex and adds Zentra as a custom word."></picture></div>
     <h2>Audie gets names<br>and words right.</h2>
     <p class="copy">Mid-meeting, tell Claude &ldquo;Speaker 3 is Alex&rdquo; and the name sticks from then on. Mention a word Audie keeps mishearing, and it&rsquo;s spelled right from the next sentence.</p>
   </section>
 
   <section class="block col band g">
-    <div class="shot"><picture><source media="(max-width:600px)" srcset="screen-7-m.png" width="1160" height="1141"><img src="screen-7.png" width="1840" height="1106" alt="A Claude chat: Claude checks Audie's transcript, fixes a misheard word, then lists decisions and action items."></picture></div>
+    <div class="shot"><picture><source type="image/webp" media="(max-width:600px)" srcset="screen-7-m.webp" width="1160" height="1141"><source media="(max-width:600px)" srcset="screen-7-m.png" width="1160" height="1141"><source type="image/webp" srcset="screen-7.webp"><img src="screen-7.png" loading="lazy" decoding="async" width="1840" height="1106" alt="A Claude chat: Claude checks Audie's transcript, fixes a misheard word, then lists decisions and action items."></picture></div>
     <h2>After the call,<br>Claude writes the recap.</h2>
     <p class="copy">Claude reads Audie&rsquo;s transcript, fixes misheard names and words, and asks you about anything it isn&rsquo;t sure of. Then it writes up the decisions and action items.</p>
   </section>
@@ -164,6 +181,37 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
   <p>Needs an Apple silicon Mac (M1 or later) and macOS 14.2 or later. Claude runs Audie through Claude Code (the audie command and skill); it preps from your calendar when it can see your calendar. On claude.ai, Ask in Claude copies the transcript for you to paste. Audie remembers only your own voice, and you can delete it in Settings.</p>
   <p>Screens show made-up meetings. Audie is an independent project, not made by Anthropic. Claude is a trademark of Anthropic. <a href="privacy.html">Privacy</a></p>
 </footer>
+<style>
+.ico-win { display:inline-block; width:.95em; height:.95em; margin-right:.45em; vertical-align:-.1em; fill:currentColor; }
+.alt-os { margin-top:6px; font-size:14px; color:var(--gray); }
+.alt-os a { color:var(--acc-ink); font-weight:600; text-decoration:none; }
+.smartscreen { max-width:520px; margin:18px auto 0; padding:14px 18px; border-radius:14px; background:#F5F5F7; border:1px solid var(--line); font-size:14px; line-height:1.5; color:var(--gray); text-align:left; }
+</style>
+<script>
+// Windows visitors get the Windows installer (David picked auto-detect, 12/7). Mac visitors and phones: unchanged.
+// Preview either view with ?os=windows or ?os=mac.
+(function(){
+ const force=new URLSearchParams(location.search).get("os");
+ const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+ const win=force?force==="windows":!mob&&((navigator.userAgentData&&navigator.userAgentData.platform==="Windows")||/Windows NT/.test(navigator.userAgent));
+ if(!win)return;
+ const SETUP="https://github.com/jungdjh/audie-updates/releases/download/windows-beta/Audie-win-Setup.exe";
+ const MAC="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip";
+ const ICON='<svg class="ico-win" viewBox="0 0 16 16" aria-hidden="true"><rect x="0" y="0" width="7.4" height="7.4"/><rect x="8.6" y="0" width="7.4" height="7.4"/><rect x="0" y="8.6" width="7.4" height="7.4"/><rect x="8.6" y="8.6" width="7.4" height="7.4"/></svg>';
+ const $=s=>document.querySelector(s);
+ const dl=$(".top .dl");if(dl){dl.textContent="Download for Windows";dl.href=SETUP}
+ document.querySelectorAll(".ribbon .pill, .close .btn").forEach(e=>{e.innerHTML=ICON+"Get Audie for Windows";e.href=SETUP});
+ $(".hero .lead").textContent="Recorded and transcribed on your PC. Claude writes the summary.";
+ const req=$("#req");
+ req.textContent="Free · Windows 10 or 11 · One click installs it, no admin needed";
+ req.insertAdjacentHTML("afterend",
+  '<div class="alt-os">On a Mac? <a href="'+MAC+'">Get Audie for Mac</a></div>'+
+  '<div class="smartscreen">If Windows says “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>. Audie is signed; Windows just hasn’t seen it often yet.</div>');
+ const f=document.querySelectorAll("footer.fine p");
+ f[0].textContent=f[0].textContent.replace("your Mac","your PC");
+ f[1].textContent="Needs Windows 10 or 11 (64-bit). The Claude desktop app connects with one click in Audie (Settings › Claude). Claude Code works too (the audie command and skill); Claude preps from your calendar when it can see your calendar. On claude.ai, Ask in Claude copies the transcript for you to paste. Audie remembers only your own voice, and you can delete it in Settings.";
+})();
+</script>
 <script>
 // Small Audie: runs along the line, stops, listens, hops. Reduced motion: stands still.
 const SPR={"pal":{"K":"#2B2320","D":"#C46A2C","W":"#FFFFFF","S":"#55555B","G":"#9A9AA0","H":"#2F2F33","c":"#E6E6EA","T":"#5B4636","t":"#3E2F24","L":"#7FB6E6","R":"#E5484D","O":"#FB9A4E","P":"#EF6F5A","k":"#2B2320"},"frames":{"stand":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."],"runA":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOOOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................","....D.....D.........................","...D.......D........................"],"runB":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOOOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................","......D.D..........................."],"listen1":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG...G...","....................SSHGGGHHS....G..","....................ScGHHGGGS....G..","....................SHHGGHHSS....G..","...................ScGGHHGGS....G...","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."],"listen2":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.....G.",".....................ScGHHGGG...G..G","....................SSHGGGHHS....G.G","....................ScGHHGGGS....G.G","....................SHHGGHHSS....G.G","...................ScGGHHGGS....G..G","....................ScGGGHSS......G.",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."],"happy":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............","..kOOOOOOOOOk........S..............",".kOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOKKOKOKOKKOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."],"blink":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKOOOOOKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."]}};
@@ -321,17 +369,17 @@ PX.a="#C2571A";const arrow=pix(["aaaaaaa",".aaaaa.","..aaa..","...a..."]);arrow.
 const bead=[pix([".k.","kLk","kWk",".k."]),pix([".k.","kLk","kWk",".k."])],dust=pix([".oooo.","owwwwo","owwwwo",".oooo."]),star=pix(["..y..",".yyy.","yyyyy",".yyy.","..y.."]);
 // Acts: what each big headline says, played while Audie rests on anything in that block.
 const sty=document.createElement("style");sty.textContent=`.aud-chip{position:absolute;left:0;top:0;z-index:6;pointer-events:none;opacity:0;white-space:nowrap;
- font:600 11px/1 Inter,Arial,sans-serif;color:#1D1D1F;background:#fff;border:1px solid #E3E3E8;border-radius:999px;padding:4px 8px;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:opacity .18s}
+ font:600 11px/1 Inter,"Inter Fallback",Arial,sans-serif;color:#1D1D1F;background:#fff;border:1px solid #E3E3E8;border-radius:999px;padding:4px 8px;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:opacity .18s}
 .aud-chip.q{border-radius:10px 10px 10px 2px}.aud-chip.rec{color:#D0362F}.aud-chip.ok{border-color:#C2571A;color:#C2571A}.aud-chip.x{color:#6E6E73;text-decoration:line-through}
 .aud-card{position:absolute;left:0;top:0;z-index:6;pointer-events:none;opacity:0;width:74px;padding:7px 8px 8px;background:#fff;border:1px solid #E3E3E8;border-radius:8px;
- box-shadow:0 3px 10px rgba(0,0,0,.1);font:700 10px/1 Inter,Arial,sans-serif;color:#C2571A;transition:opacity .18s}
+ box-shadow:0 3px 10px rgba(0,0,0,.1);font:700 10px/1 Inter,"Inter Fallback",Arial,sans-serif;color:#C2571A;transition:opacity .18s}
 .aud-card i{display:block;height:3px;border-radius:2px;background:#C9C9CE;margin-top:5px;transform-origin:0 50%;transform:scaleX(0);transition:transform .3s}`;
 document.head.appendChild(sty);
 const chips=[0,1,2,3].map(()=>{const e=document.createElement("span");e.className="aud-chip";e.setAttribute("aria-hidden","true");document.body.appendChild(e);return e});
 const card=document.createElement("div");card.className="aud-card";card.setAttribute("aria-hidden","true");card.innerHTML="Recap<i style='width:100%'></i><i style='width:80%'></i><i style='width:90%'></i><i style='width:55%'></i>";document.body.appendChild(card);
 const blocks=[...document.querySelectorAll("section.block")];
 const WD={};const chipAt=(c,txt,cls,px,py,s)=>{if(c.textContent!==txt)c.textContent=txt;const k="aud-chip"+(cls?" "+cls:"");if(c.className!==k)c.className=k;
- const hw=(WD[txt]||(WD[txt]=(CV.font='600 11px Inter,Arial,sans-serif',CV.measureText(txt).width+18)))/2;px=Math.max(8+hw,Math.min(document.documentElement.clientWidth-8-hw,px));c.style.opacity=1;c.style.transform=`translate3d(${Math.round(px)}px,${Math.round(py)}px,0) translate(-50%,-100%) scale(${s==null?1:s})`};
+ const hw=(WD[txt]||(WD[txt]=(CV.font='600 11px Inter,"Inter Fallback",Arial,sans-serif',CV.measureText(txt).width+18)))/2;px=Math.max(8+hw,Math.min(document.documentElement.clientWidth-8-hw,px));c.style.opacity=1;c.style.transform=`translate3d(${Math.round(px)}px,${Math.round(py)}px,0) translate(-50%,-100%) scale(${s==null?1:s})`};
 const hideActs=()=>{chips.forEach(c=>c.style.opacity=0);card.style.opacity=0;card.querySelectorAll("i").forEach(i=>i.style.transform="scaleX(0)")};
 const pop=t=>t<0?0:t<120?.6+t/300:1;   // quick pop-in scale
 const WORDS=["pricing","Q3 launch","Mina:","next steps","budget","TestFlight"];
