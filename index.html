@@ -57,8 +57,6 @@ p.copy { max-width:600px; margin:20px auto 0; color:var(--gray); }
 /* Audie runs along the ribbon: on the words, over the button, on the waves. David 12/3. */
 .stage { position:relative; margin-top:56px; }
 .stage .ribbon { margin-top:0; }
-.runner { position:absolute; top:0; left:calc(50% - 50vw); width:100vw; height:120px; pointer-events:none; z-index:3; }
-.runner svg { position:absolute; left:0; top:0; shape-rendering:crispEdges; overflow:visible; will-change:transform; }
 /* product pictures */
 .shot { position:relative; margin:0 auto; max-width:1040px; padding:36px 20px; border-radius:32px; overflow:hidden;
   background:radial-gradient(70% 80% at 50% 70%, var(--glow), transparent 70%), var(--panel); }
@@ -137,14 +135,13 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
     <h1>Meetings, ready<br>for Claude.</h1>
     <p class="lead" data-win="Recorded and transcribed on your PC. No bot joins the call. Claude writes the summary.">Recorded and transcribed on your Mac. No bot joins the call. Claude writes the summary.</p>
     <div class="stage">
-    <div class="runner" aria-hidden="true"><svg id="audie" viewBox="0 0 36 24" width="72" height="48"></svg></div>
     <div class="ribbon" aria-label="Audie recording, with transcript lines streaming out">
       <div class="left"><div class="stream" id="rb-stream" aria-hidden="true"></div></div>
       <div class="in" id="rb-in" aria-hidden="true"></div>
       <a class="btn pill" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip">Get Audie for Mac</a>
     </div>
     </div>
-    <div class="req" id="req">Free · M1 Mac or later · Version 0.5.19, 5.4 MB.</div>
+    <div class="req" id="req">Free · M1 Mac or later · macOS 14.2 or later · Version 0.5.19, 5.4 MB.</div>
     <script>
     // On a phone or tablet, the download can't run. Offer to send the link to yourself instead.
     (function(){const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)&&!matchMedia("(pointer:fine)").matches);
@@ -177,7 +174,7 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
   <section class="block split col band w">
     <div class="shot"><picture><source type="image/webp" media="(max-width:600px)" srcset="screen-2-m.webp" width="1160" height="1473"><source media="(max-width:600px)" srcset="screen-2-m.png" width="1160" height="1473"><source type="image/webp" srcset="screen-2.webp"><img src="screen-2.png" loading="lazy" decoding="async" width="2120" height="1400" alt="Audie recording. Asked mid-meeting, Claude names Speaker 3 as Alex and adds Zentra as a custom word."></picture></div>
     <h2>Audie gets names<br>and words right.</h2>
-    <p class="copy">Audie tells the voices apart. Tell Claude &ldquo;Speaker 3 is Alex&rdquo; and the name sticks. Mention a word Audie keeps mishearing, and it&rsquo;s spelled right from the next sentence.</p>
+    <p class="copy">Audie tells the voices apart. They start as You, Them or Speaker 1, 2. Tell Claude &ldquo;Speaker 3 is Alex&rdquo; and the name sticks. Mention a word Audie keeps mishearing, and it&rsquo;s spelled right from the next sentence.</p>
   </section>
 
   <section class="block col band g">
@@ -254,8 +251,6 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
 })();
 </script>
 <script>
-// Small Audie: runs along the line, stops, listens, hops. Reduced motion: stands still.
-const SPR={"pal":{"K":"#2B2320","D":"#C46A2C","W":"#FFFFFF","S":"#55555B","G":"#9A9AA0","H":"#2F2F33","c":"#E6E6EA","T":"#5B4636","t":"#3E2F24","L":"#7FB6E6","R":"#E5484D","O":"#FB9A4E","P":"#EF6F5A","k":"#2B2320"},"frames":{"stand":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."],"runA":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOOOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................","....D.....D.........................","...D.......D........................"],"runB":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOOOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................","......D.D..........................."],"listen1":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG...G...","....................SSHGGGHHS....G..","....................ScGHHGGGS....G..","....................SHHGGHHSS....G..","...................ScGGHHGGS....G...","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."],"listen2":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.....G.",".....................ScGHHGGG...G..G","....................SSHGGGHHS....G.G","....................ScGHHGGGS....G.G","....................SHHGGHHSS....G.G","...................ScGGHHGGS....G..G","....................ScGGGHSS......G.",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."],"happy":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............","..kOOOOOOOOOk........S..............",".kOOOOOOOOOOOk......S...............",".kOOKKOOOKKOOk......S...............",".kOKKOKOKOKKOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."],"blink":["....................................",".......................SS...........","......................ScGGS.........",".....................SSHGGGGS.......",".....................ScGHHGGG.......","....................SSHGGGHHS.......","....................ScGHHGGGS.......","....................SHHGGHHSS.......","...................ScGGHHGGS........","....................ScGGGHSS........",".....................SScGGS.........","....kkkkkkk..........SSSSS..........","...kOOOOOOOk.........SS.............",".LkOOOOOOOOOk........S..............",".LOOOOOOOOOOOk......S...............",".kOOKOOOOOKOOk......S...............",".kOOKKOOOKKOOk.....S................",".kOOOOOOOOOOOk.....S................",".kOPOOOKOOOPOkkkkkS.................",".kOOOOOKOOOOOOOOOOS.................","..kOOOOOOOOOkkkkkk..................","...kOOOOOOOk........................",".....D...D..........................",".....D...D.........................."]}};
 const th=new URLSearchParams(location.search).get("theme");if(th)document.documentElement.dataset.theme=th;
 </script>
 <script>
@@ -280,103 +275,6 @@ const step=n=>{const dt=Math.min(50,n-last);last=n;
  RB.ph+=dt/60;drawIn();if(on)requestAnimationFrame(step)};
 requestAnimationFrame(step);
 new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(step)}on=v}).observe(stream.parentNode.parentNode);
-})();
-</script>
-<script>
-// Audie, the busy reporter. One 12 s loop: listen at the waves -> run over the button -> check the words -> run back.
-// Two loops, then it settles and only does a loop now and then. One effect at a time. Reduced motion: stands and listens.
-(function(){const svg=document.getElementById("audie"),lay=svg.parentNode,rib=lay.nextElementSibling,
- btn=rib.querySelector(".pill"),stream=document.getElementById("rb-stream"),inW=document.getElementById("rb-in");
-const NS="http://www.w3.org/2000/svg";
-const P={                       // ---- every tuning number lives here ----
- RUN:150,                       // px/s cruise
- ACC:120, SLOW:36,              // ms time-constant to reach RUN; px before the target where it eases out
- STRIDE:10,                     // px of travel per leg frame (A, stand, B, stand) -> 67 ms a frame at RUN
- HOP_T:340, HOP_H:22,           // ms in the air; px the arc rises above the straight line between take-off and landing
- REACH:300,                     // px it goes out along the words, measured from the button's left edge
- HOME:70,                       // px right of the button's right edge where it listens
- LISTEN:3000, CHECK:1600, TURN:250,   // ms rests
- BEADS:1400,                    // ms of running between pairs of sweat beads
- DROP_AT:1500, DROP_MS:900,     // big sweat drop: when in the listen rest, and for how long
- LOOPS:2, SETTLE:18000,         // busy loops after load, then ms of quiet between later loops
- FOLLOW:120,                    // ms time-constant for feet following the floor
- PERCH_BELOW:900                // narrower than this: no running, Audie stands on the button
-};
-const W=72,H=48,BX=15;          // sprite box; BX = x of the body's centre inside it (feet are at 10..18 px)
-// Build each frame once; switching a frame is one display toggle, not 250 new nodes.
-const G={};let cur=null;
-for(const f of ["stand","runA","runB","listen1","listen2","blink","panic"]){const rows=f==="panic"?panicRows():SPR.frames[f];
- const g=document.createElementNS(NS,"g");let r="";rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=="."&&SPR.pal[v])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${SPR.pal[v]}"/>`}));
- g.innerHTML=r;g.style.display="none";svg.appendChild(g);G[f]=g}
-function panicRows(){const p=SPR.frames.stand.slice(),put=(r,c,v)=>{p[r]=p[r].slice(0,c)+v+p[r].slice(c+1)};
- [[15,4],[15,5],[15,9],[15,10],[16,4],[16,5],[16,9],[16,10]].forEach(([r,c])=>put(r,c,"O"));
- [[14,4],[15,5],[16,4],[14,10],[15,9],[16,10]].forEach(([r,c])=>put(r,c,"K"));return p}
-const set=f=>{if(f!==cur){if(cur)G[cur].style.display="none";G[f].style.display="";cur=f}};
-svg.style.transformOrigin=BX+"px "+H+"px";      // flip and squash around the feet, so the body stays over its ground both ways
-// Effects, drawn on the sprite's own 2 px grid.
-const PX={k:"#2F6EA8",L:"#9DD0F5",W:"#FFFFFF",o:"#CFC9C0",w:"#FFFFFF"};
-const pix=rows=>{const e=document.createElementNS(NS,"svg");e.setAttribute("viewBox",`0 0 ${rows[0].length} ${rows.length}`);
- e.setAttribute("width",rows[0].length*2);e.setAttribute("height",rows.length*2);e.setAttribute("shape-rendering","crispEdges");
- let r="";rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=="."&&PX[v])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PX[v]}"/>`}));
- e.innerHTML=r;e.style.cssText="position:absolute;left:0;top:0;pointer-events:none;opacity:0";lay.appendChild(e);return e};
-const drop=pix(["..k..",".kLk.",".kLk.","kLWLk","kLLLk",".kkk."]);
-const pool=[pix([".k.","kLk","kWk",".k."]),pix([".k.","kLk","kWk",".k."]),pix([".oooo.","owwwwo","owwwwo",".oooo."])];   // 2 beads, 1 dust puff. Never more.
-const parts=[];
-const emit=(e,x,y,vx,vy,g,max)=>{const i=parts.findIndex(p=>p.e===e);if(i>=0)parts.splice(i,1);parts.push({e,x,y,vx,vy,g,life:0,max})};
-const stepParts=dt=>{for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life+=dt;const k=p.life/p.max;
- if(k>=1){p.e.style.opacity=0;parts.splice(i,1);continue}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
- p.e.style.opacity=k<.6?1:k<.8?.6:.3;p.e.style.transform=`translate3d(${Math.round(p.x)}px,${Math.round(p.y)}px,0)`}};
-// Geometry: measured on load and resize only. Nothing is measured inside the frame loop.
-let geo={};
-const measure=()=>{const lr=lay.getBoundingClientRect(),r=btn.getBoundingClientRect(),s=stream.firstElementChild.getBoundingClientRect(),ir=inW.getBoundingClientRect();
- geo={w:lr.width,mid:rib.offsetHeight/2,bl:r.left-lr.left,br:r.right-lr.left,bt:r.top-lr.top,text:s.top-lr.top+5,in0:ir.left-lr.left+120};
- geo.home=geo.br+P.HOME;geo.far=Math.max(geo.w*.14+20,geo.bl-P.REACH);geo.perch=geo.w<P.PERCH_BELOW};
-const zone=cx=>cx<geo.bl+10?"text":cx<geo.br-10?"btn":"wave";
-const floor=cx=>{const z=zone(cx);if(z==="btn")return geo.bt;if(z==="text")return geo.text;
- const s=Math.sin(((cx-geo.in0)/8+RB.ph)/11);return geo.mid-3-9*s*s};                 // the slow swell only, never single bars
-window.AUDIE_FEET=()=>({x:px,y});let px=0,y=0,dir=1,v=0,sq=1,dist=0,hop=null,beadT=0,loops=0,step=0,st=0,last=0,on=true,seq=[];
-const place=(bob)=>{svg.style.transform=`translate3d(${Math.round(px-BX)}px,${Math.round(y-H+bob)}px,0) scale(${dir},1) scale(${(2-sq).toFixed(3)},${sq.toFixed(3)})`};
-const puff=()=>emit(pool[2],px-dir*14-6,y-9,-dir*.02,-.012,0,320);
-const beads=()=>{const hx=px-dir*10,hy=y-H+22;emit(pool[0],hx,hy,-dir*.07,-.13,.0006,450);emit(pool[1],hx-dir*5,hy+4,-dir*.10,-.10,.0006,450)};
-const plan=()=>{seq=geo.perch?[["idle",8000]]:
- loops<P.LOOPS?[["listen",P.LISTEN],["turn",P.TURN],["run",geo.far],["check",P.CHECK],["run",geo.home]]:
- [["idle",P.SETTLE],["listen",P.LISTEN],["turn",P.TURN],["run",geo.far],["check",P.CHECK],["run",geo.home]];step=0;st=0};
-const next=()=>{step++;st=0;if(step>=seq.length){loops++;plan()}};
-const idleFrame=t=>{const c=t%6000;return c<2400&&c>300?(Math.floor(c/320)%2?"listen2":"listen1"):(c>4000&&c<4120?"blink":"stand")};
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const init=()=>{measure();px=geo.perch?geo.br-44:geo.home;dir=1;y=floor(px);hop=null;v=0;loops=Math.min(loops,P.LOOPS);plan();set(reduce?"listen1":"stand");place(0)};
-init();
-// Resize (phones fire it on every scroll): measure again, but only start over when the layout mode flips.
-addEventListener("resize",()=>{const was=geo.perch,w0=geo.w;measure();if(geo.perch!==was||reduce)init();else if(geo.w!==w0&&seq[step]&&seq[step][0]==="run")seq[step][1]=dir<0?geo.far:geo.home;else if(geo.w!==w0&&!hop)px=Math.min(Math.max(px,geo.far),geo.home)});
-if(reduce)return;
-const tick=n=>{const dt=Math.min(34,n-last);last=n;stepParts(dt);sq+=(1-sq)*(1-Math.exp(-dt/90));
- const [kind,arg]=seq[step];st+=dt;let bob=0;
- if(kind==="run"){
-  const rem=(arg-px)*dir;                                                   // px still to go
-  const want=rem<P.SLOW?Math.max(45,P.RUN*rem/P.SLOW):P.RUN;v+=(want-v)*(1-Math.exp(-dt/P.ACC));
-  px+=dir*v*dt/1000;dist+=v*dt/1000;
-  if(!hop){const lead=dir*P.RUN*P.HOP_T/2000,za=zone(px+lead);              // take off half a hop before the edge
-   if(za!==zone(px)){hop={t:0,y0:y,y1:floor(px+2*lead)};sq=1.08}}
-  if(hop){hop.t+=dt;const p=Math.min(1,hop.t/P.HOP_T);y=hop.y0+(hop.y1-hop.y0)*p-4*P.HOP_H*p*(1-p);set("runA");
-   if(p>=1){y=floor(px);hop=null;sq=.9;puff()}}
-  else{y+=(floor(px)-y)*(1-Math.exp(-dt/P.FOLLOW));const f=Math.floor(dist/P.STRIDE)%4;set(f===0?"runA":f===2?"runB":"stand");bob=f%2?0:-2;
-   beadT+=dt;if(beadT>P.BEADS){beadT=0;beads()}}
-  if(rem<=1&&!hop){v=0;next()}
- }else{
-  y+=(floor(px)-y)*(1-Math.exp(-dt/P.FOLLOW));
-  if(kind==="turn"){set("stand");if(st>P.TURN/2)dir=-1}
-  else if(kind==="check"){set(st>500&&st<620?"blink":"stand");if(st>900)dir=1}
-  else if(kind==="listen"){const d=st-P.DROP_AT;const showing=d>0&&d<P.DROP_MS;
-   set(showing&&d<400?"panic":st<300?"stand":(Math.floor(st/320)%2?"listen2":"listen1"));
-   drop.style.opacity=showing?(d>P.DROP_MS-300?.5:1):0;
-   if(showing)drop.style.transform=`translate3d(${Math.round(px-BX-8)}px,${Math.round(y-H+20+Math.min(8,d/90))}px,0)`}
-  else set(idleFrame(st));
-  if(st>=arg){drop.style.opacity=0;next()}
- }
- place(bob);if(on)requestAnimationFrame(tick)};
-last=performance.now();requestAnimationFrame(tick);
-new IntersectionObserver(e=>{const vis=e[0].isIntersecting;if(vis&&!on){on=true;last=performance.now();requestAnimationFrame(tick)}on=vis}).observe(rib);
-document.addEventListener("visibilitychange",()=>{last=performance.now()});
 })();
 </script>
 </body>
