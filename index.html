@@ -14,6 +14,8 @@
 <link rel="icon" href="icon-apricot.png">
 <meta property="og:title" content="Audie: meetings, ready for Claude">
 <meta property="og:description" content="Recorded and transcribed on your computer. Claude writes the summary.">
+<meta property="og:image" content="https://jungdjh.github.io/audie-updates/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face { font-family:"Inter Fallback"; src:local("Arial"),local("ArialMT"); size-adjust:106.8%; ascent-override:90.8%; descent-override:22.5%; line-gap-override:0%; }
 @font-face { font-family:"Space Grotesk Fallback"; font-weight:700; src:local("Arial Bold"),local("Arial-BoldMT"); size-adjust:101.6%; ascent-override:96.5%; descent-override:28.5%; line-gap-override:0%; }
@@ -50,7 +52,7 @@ p.copy { max-width:600px; margin:20px auto 0; color:var(--gray); }
 .stream b { font-weight:600; margin-right:8px; }
 .stream .c1 { color:#185FA5; } .stream .c2 { color:#0F6E56; } .stream .c3 { color:#993556; } .stream .c0 { color:#6E6E73; }
 .pill { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; margin:0; box-shadow:0 0 0 14px #fff,0 10px 30px rgba(173,90,31,.28); }
-@media (max-width:640px) { .ribbon .left { mask-image:linear-gradient(90deg,#000 calc(100% - 180px),transparent calc(100% - 142px)); -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 180px),transparent calc(100% - 142px)); } .stream { font-size:17px; } .ribbon { height:104px; margin-top:20px; } }
+@media (max-width:640px) { .ribbon .left { mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 180px),transparent calc(100% - 142px)); -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 180px),transparent calc(100% - 142px)); } .stream { font-size:17px; } .ribbon { height:104px; margin-top:20px; } }
 
 /* Audie runs along the ribbon: on the words, over the button, on the waves. David 12/3. */
 .stage { position:relative; margin-top:56px; }
