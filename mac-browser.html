@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="icon-apricot.png">
+<link rel="stylesheet" href="paths.css">
+<title>Audie on Mac with Claude in a browser</title>
+</head>
+<body>
+<div class="top"><a class="home" href="start.html"><img src="icon-apricot.png" alt=""><b>Audie</b></a><span class="sw">On Windows? <a href="invite.html?os=windows">Switch</a></span></div>
+<div class="wrap">
+  <div class="crumb"><a href="start.html">← Which Claude do you use?</a></div>
+  <h1 style="font-size:44px">Mac + Claude in a browser</h1>
+  <p class="lead">Claude in a browser can't reach apps on your Mac. So you press Record, and you paste what Audie wrote into Claude.</p>
+
+  <div class="phase">Set up once</div>
+  <div class="step"><div class="num">1</div><div>
+    <p>Download Audie and drag it into Applications.</p>
+    <a class="btn" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip">Get Audie for Mac</a>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <p>Open Audie and allow the three steps: meeting audio, your mic, the speech model.</p>
+    <img src="welcome.png" width="1120" height="1124" loading="lazy" alt="Audie's welcome screen with three steps">
+  </div></div>
+  <div class="step"><div class="num">3</div><div>
+    <p>Download Audie.md and add it to a Claude Project. It tells Claude how to work with Audie.</p>
+    <a class="btn" href="Audie.md" download>Download Audie.md</a>
+    <img class="narrow" src="mb-project.png" width="1040" height="1136" loading="lazy" alt="A new Claude Project with Audie.md added as context">
+  </div></div>
+
+  <div class="phase">Before the meeting</div>
+  <div class="step"><div class="num">4</div><div>
+    <p>In your Project, paste the meeting invite and ask:</p>
+    <div class="say">"Prep Audie for my 2 PM meeting." <button>Copy</button></div>
+    <img src="mb-prep-reply.png" width="1200" height="331" loading="lazy" alt="Claude's reply: a Title, People and Words block, plus questions to ask">
+  </div></div>
+  <div class="step"><div class="num">5</div><div>
+    <p>Copy Claude's answer. In Audie, click <b>Paste from Claude</b>.</p>
+    <img src="mb-card.png" width="1200" height="904" loading="lazy" alt="Audie's ready screen with the title, people and words filled in">
+  </div></div>
+
+  <div class="phase">Record</div>
+  <div class="step"><div class="num">6</div><div>
+    <p>When the meeting starts, press <b>Record</b> in Audie.</p>
+    <img src="window.png" width="1440" height="1024" loading="lazy" alt="Audie's window with the Record button">
+  </div></div>
+
+  <div class="phase">During the meeting: talk to Claude</div>
+  <div class="step"><div class="num">7</div><div>
+    <p>Want to ask something? Click <b>Ask in Claude</b> in Audie, paste into your Project, and ask:</p>
+    <div class="say">"What did Jun just agree to, and what's still open?" <button>Copy</button></div>
+    <img src="mb-during.png" width="1200" height="922" loading="lazy" alt="Claude answering mid-meeting from the pasted transcript">
+  </div></div>
+  <div class="step"><div class="num">8</div><div>
+    <p>Drop in slides, who's talking, and what matters to you.</p>
+    <div class="say">"That's Mina talking. Note this: budget decision." <button>Copy</button></div>
+  </div></div>
+
+  <div class="phase">After the meeting</div>
+  <div class="step"><div class="num">9</div><div>
+    <p>Press <b>Stop</b>, click <b>Ask in Claude</b>, paste, and say:</p>
+    <div class="say">"Write my report." <button>Copy</button></div>
+    <img src="mb-recording.png" width="1200" height="721" loading="lazy" alt="Audie recording, with Stop at the bottom and Ask in Claude at the top">
+  </div></div>
+  <div class="step"><div class="num">10</div><div>
+    <p>Claude asks a few questions first, to fill the gaps. Answer them, then you get your report.</p>
+    <img src="mb-after-ask.png" width="1200" height="290" loading="lazy" alt="Claude's last question before the report">
+    <img src="mb-report.png" width="1200" height="703" loading="lazy" alt="The finished meeting report">
+  </div></div>
+
+  <p class="note">Have a report format you like? Tell Claude once and it saves it as your template in the Project. Next time, every report uses it.</p>
+</div>
+<script>
+document.querySelectorAll(".say button").forEach(b=>b.addEventListener("click",()=>{
+  const t=b.parentNode.firstChild.textContent.trim().replace(/^"|"$/g,"");
+  navigator.clipboard.writeText(t).then(()=>{b.textContent="Copied";b.classList.add("ok");setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1500)});
+}));
+</script>
+</body></html>
