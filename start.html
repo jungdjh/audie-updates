@@ -11,7 +11,7 @@
 <title>Audie: a simple recorder for Claude</title>
 </head>
 <body>
-<div class="top"><a class="home" href="start.html"><img src="icon-apricot.png" alt=""><b>Audie</b></a><span class="sw">On Windows? <a href="invite.html?os=windows">Switch</a></span></div>
+<div class="top"><a class="home" href="start.html"><img src="icon-apricot.png" alt=""><b>Audie</b></a><span class="sw">On Windows? <a href="start.html?os=windows">Switch</a></span></div>
 <div class="wrap">
   <h1>A simple recorder<br>for Claude.</h1>
   <p class="lead">Audie records your meetings and transcribes them, and Claude does the rest.</p>
@@ -41,4 +41,18 @@
 
   <p class="note">Free · M1 Mac or later · macOS 14.2 or later · Also on Windows. Audio and transcripts stay on your computer.</p>
 </div>
+<script>
+(function(){var q=new URLSearchParams(location.search).get("os");
+var win=q?q==="windows":/Windows/.test(navigator.userAgent);if(!win)return;
+document.title="Audie for Windows: which Claude do you use?";
+document.querySelectorAll("a.pick").forEach(function(a){a.href=a.getAttribute("href").replace("mac-","win-");});
+var w=document.querySelector(".wrap"),h=w.innerHTML;
+[["The Claude app on your Mac","The Claude app on your PC"],
+ ["In Terminal or the Claude app's Code tab","In PowerShell, Windows Terminal or the Claude app's Code tab"],
+ ["the Claude icon in your Dock.","the Claude icon in your taskbar."],
+ ["Text in Terminal,","Text in PowerShell or Windows Terminal,"],
+ ["Free · M1 Mac or later · macOS 14.2 or later · Also on Windows.","Free · Windows 10 or 11, 64-bit · Also on Mac."]
+].forEach(function(p){h=h.split(p[0]).join(p[1]);});w.innerHTML=h;
+document.querySelector(".sw").innerHTML='On a Mac? <a href="start.html?os=mac">Switch</a>';})();
+</script>
 </body></html>
