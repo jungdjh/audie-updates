@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="icon-apricot.png">
+<link rel="stylesheet" href="paths.css">
+<title>Audie on Mac with Claude Code</title>
+</head>
+<body>
+<div class="top"><a class="home" href="start.html"><img src="icon-apricot.png" alt=""><b>Audie</b></a><span class="sw">On Windows? <a href="invite.html?os=windows">Switch</a></span></div>
+<div class="wrap">
+  <div class="crumb"><a href="start.html">← Which Claude do you use?</a></div>
+  <h1 style="font-size:44px">Mac + Claude Code</h1>
+  <p class="lead">Audie adds itself to Claude Code. Then Claude can set up Audie, record, read the meeting as it happens, name who's talking, and write your report.</p>
+
+  <div class="phase">Set up once</div>
+  <div class="step"><div class="num">1</div><div>
+    <p>Download Audie and drag it into Applications.</p>
+    <a class="btn" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip">Get Audie for Mac</a>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <p>Open Audie. Under Which Claude, pick <b>Claude Code</b>, then click <b>Set up Audie</b> and allow what macOS asks.</p>
+    <img src="mc-welcome.png" width="1120" height="1170" loading="lazy" alt="Audie's welcome screen with Claude Code picked and connected">
+  </div></div>
+  <div class="step"><div class="num">3</div><div>
+    <p>Open Claude Code: type <code>claude</code> in Terminal, or use the Code tab in the Claude app.</p>
+    <div class="term" role="img" aria-label="Terminal with Claude Code open"><div class="bar"><i></i><i></i><i></i><b>Terminal</b></div><pre><span class="d">~ %</span> <span class="u">claude</span>
+<span class="o">✻</span> <span class="h">Welcome to Claude Code</span>
+
+<span class="d">&gt;</span> </pre></div>
+  </div></div>
+
+  <div class="phase">Before the meeting</div>
+  <div class="step"><div class="num">4</div><div>
+    <p>Paste the meeting invite and ask:</p>
+    <div class="say">"Prep Audie for my 2 PM meeting." <button>Copy</button></div>
+    <p class="sub">Claude fills in Audie's card: the title, who's coming, and words to spell right. Then it suggests questions to ask.</p>
+    <img src="mb-card.png" width="1200" height="904" loading="lazy" alt="Audie's ready screen with the title, people and words filled in by Claude">
+  </div></div>
+
+  <div class="phase">Record</div>
+  <div class="step"><div class="num">5</div><div>
+    <p>When the meeting starts, ask:</p>
+    <div class="say">"Record my call with Audie." <button>Copy</button></div>
+    <div class="term" role="img" aria-label="Claude Code starting the recording"><div class="bar"><i></i><i></i><i></i><b>Terminal</b></div><pre><span class="d">&gt;</span> <span class="u">Record my call with Audie.</span>
+
+<span class="g">●</span> Recording "Weekly sync": the call's sound and your mic.
+  Ask me anything while the meeting goes on.</pre></div>
+  </div></div>
+
+  <div class="phase">During the meeting: talk to Claude</div>
+  <div class="step"><div class="num">6</div><div>
+    <p>Ask about what was just said. Claude reads the meeting as it goes.</p>
+    <div class="say">"What did Jun just agree to, and what's still open?" <button>Copy</button></div>
+    <div class="term" role="img" aria-label="Claude Code answering mid-meeting"><div class="bar"><i></i><i></i><i></i><b>Terminal</b></div><pre><span class="d">&gt;</span> <span class="u">What did Jun just agree to, and what's still open?</span>
+
+<span class="o">●</span> <span class="h">What Jun agreed to</span>
+  - Send the new sign-up numbers by Friday morning, for the KPI dashboard.
+
+  <span class="h">Still open</span>
+  - The Q3 roadmap is about two weeks behind. Nobody has said how to catch up.
+  - The beta has slipped to the end of August. Not confirmed yet.</pre></div>
+  </div></div>
+  <div class="step"><div class="num">7</div><div>
+    <p>Tell Claude who's talking and what matters. Audie puts the name and the note in the transcript.</p>
+    <div class="say">"That's Mina talking. Note this: budget decision." <button>Copy</button></div>
+  </div></div>
+
+  <div class="phase">After the meeting</div>
+  <div class="step"><div class="num">8</div><div>
+    <p>When it ends, ask:</p>
+    <div class="say">"Stop recording and write my report." <button>Copy</button></div>
+  </div></div>
+  <div class="step"><div class="num">9</div><div>
+    <p>Claude asks a few questions first, to fill the gaps. Answer them, then you get your report.</p>
+    <img src="mb-after-ask.png" width="1200" height="290" loading="lazy" alt="Claude's last question before the report">
+    <img src="mb-report.png" width="1200" height="703" loading="lazy" alt="The finished meeting report">
+  </div></div>
+
+  <p class="note">Have a report format you like? Tell Claude once and it saves it as a file. Next time, every report uses it.</p>
+</div>
+<script>
+document.querySelectorAll(".say button").forEach(b=>b.addEventListener("click",()=>{
+  const t=b.parentNode.firstChild.textContent.trim().replace(/^"|"$/g,"");
+  navigator.clipboard.writeText(t).then(()=>{b.textContent="Copied";b.classList.add("ok");setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1500)});
+}));
+</script>
+</body></html>
