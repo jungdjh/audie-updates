@@ -76,3 +76,8 @@ h1,h2{font-family:"Space Grotesk","Space Grotesk Fallback",Arial,sans-serif}
 .mock.term .body code b{color:#F0A374}.mock.term .body code.dim{color:#8BD49C}
 @media (max-width:760px){.mock{aspect-ratio:16/8}}
 .step p.sub{color:#6b665f;font-size:15px;margin:10px 0 0}
+.term{background:#1e1e1e;border-radius:12px;overflow:hidden;margin-top:12px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e6e6e6}
+.term .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#2a2a2a;color:#bbb;font-family:Inter,system-ui,sans-serif;font-size:12px}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#555}.term .bar b{flex:1;text-align:center;margin-right:40px;font-weight:500}
+.term pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font:inherit}
+.term .u{color:#fff}.term .d{color:#8f8f8f}.term .o{color:#e8956a}.term .g{color:#7fd18b}.term .h{font-weight:700;color:#fff}
