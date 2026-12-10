@@ -75,3 +75,4 @@ h1,h2{font-family:"Space Grotesk","Space Grotesk Fallback",Arial,sans-serif}
 .mock.term .body code{font:12px/1.5 ui-monospace,Menlo,monospace;color:#E6E6E6}
 .mock.term .body code b{color:#F0A374}.mock.term .body code.dim{color:#8BD49C}
 @media (max-width:760px){.mock{aspect-ratio:16/8}}
+.step p.sub{color:#6b665f;font-size:15px;margin:10px 0 0}
