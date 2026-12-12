@@ -17,7 +17,7 @@
   <header><a class="top" href="./"><img src="icon.png" alt="" width="26" height="26">Audie</a></header>
   <main>
   <h1>Privacy and terms</h1>
-  <p class="note">Last updated December 8, 2026</p>
+  <p class="note">Last updated December 12, 2026</p>
   <p>Audie is a meeting recorder for Mac, with a Windows test build, made by an independent developer ("I", "me"). This page says what Audie does with your data and the terms for using it.</p>
 
   <h2>The short version</h2>
@@ -88,7 +88,7 @@
   <h2>Audie for Windows (test build)</h2>
   <p>The Windows test build follows the same rules. Your audio and transcripts stay on your PC, in <code>%LOCALAPPDATA%\Audie Data</code>. It has no account and sends nothing to me.</p>
   <ul>
-    <li>It uses the internet only to download the speech model once, from GitHub, or from Hugging Face if that fails. Whichever one serves the file sees your IP address. It does not check for updates yet.</li>
+    <li>It uses the internet only to download the speech model once, from GitHub, or from Hugging Face if that fails. Whichever one serves the file sees your IP address. It also checks GitHub for updates and installs them the same way the Mac app does; GitHub sees your IP address and Audie&rsquo;s version.</li>
     <li>It deletes recorded audio after 30 days by default, like the Mac, and keeps transcripts.</li>
     <li>It keeps a log of technical events, including details of any crash. The log leaves out your user name, meeting titles and transcript text. It stays on your PC unless you email it to me.</li>
     <li>To remove everything, uninstall Audie and delete the <code>Audie Data</code> folder.</li>

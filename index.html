@@ -151,6 +151,7 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
      document.querySelectorAll(".ribbon .pill, .close .btn").forEach(e=>{e.textContent="Send the link to my computer";e.href=mail});
      r.textContent="Audie runs on a Mac (M1 or later) or a Windows PC. Open this page there to download.";if(d)d.style.display="none";})();
     </script>
+    <div class="seesteps"><a href="start.html">See the steps</a></div>
   </section>
 
   <section class="block col band g">
@@ -192,11 +193,12 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
   <section class="block col band g" id="start">
     <h2>Ready in a few minutes.</h2>
     <ol class="steps">
-      <li><div><b data-win="Run the installer.">Download and drag Audie to Applications.</b><span data-win="One click installs it. No admin needed.">Signed by the developer and checked by Apple.</span></div></li>
+      <li><div><b data-win="Run the installer.">Download Audie, then double-click Audie.zip and open Audie.</b><span data-win="One click installs it. No admin needed.">If macOS asks whether to open it, click Open. Audie moves itself to Applications. Signed by the developer and checked by Apple.</span></div></li>
       <li data-win=""><div><b>Allow the two permissions.</b><span>A short guide walks you through recording your calls and your microphone.</span></div></li>
-      <li data-win=""><div><b>Let the speech model download.</b><span>1.5 GB, once. You can record while it downloads.</span></div></li>
+      <li data-win=""><div><b>Let the speech model download.</b><span>1.5 GB, once: a few minutes on fast Wi-Fi. You can record meanwhile; the transcript is added when it&rsquo;s done.</span></div></li>
       <li><div><b>Connect Claude.</b><span data-win="One click in Audie’s Settings › Claude.">One click in the welcome guide or in Settings › Claude. After this, Audie keeps itself up to date.</span></div></li>
     </ol>
+    <p class="seesteps" style="margin-top:28px;font-size:16px"><a href="start.html">See every step, with pictures →</a></p>
   </section>
 
   <section class="block col band w" id="faq">
@@ -206,8 +208,9 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
       <details><summary>Do I need to tell people I&rsquo;m recording?</summary><p>Yes. Many places require everyone&rsquo;s consent, and your workplace may have its own rules. Audie reminds you every time you start, unless you turn the reminder off.</p></details>
       <details><summary>Does Audie keep people&rsquo;s voices?</summary><p>No. It tells voices apart within one meeting and keeps only the names you give. The one voice it can learn is yours, and you can delete it in Settings.</p></details>
       <details><summary>I use Claude on the web.</summary><p>That works too. Click Ask in Claude: Audie copies the transcript and opens claude.ai, so you paste and ask.</p></details>
+      <details data-win=""><summary>Can I see the transcript during the call?</summary><p>Yes. While Audie records, a small bar stays on top of your call. Click its transcript button to open a side panel with the live transcript, each speaker in a color. Pick your meeting languages in Settings › Speech; Audie can also translate Korean into English as it goes.</p></details>
       <details><summary>What does it cost?</summary><p>Nothing. Audie is free while it&rsquo;s tested with a small group.</p></details>
-      <details data-win=""><summary>My work network blocked the speech model.</summary><p>Ask the developer for the model file (<a href="feedback.html">write here</a>), then use Settings › Speech › Import.</p></details>
+      <details><summary>On a work computer?</summary><p>Your company may block a step. The Claude app may not let you add Audie: use Claude in a browser or Claude Code instead. If the speech model won&rsquo;t download, <a href="feedback.html">ask the developer</a> for the file and use Settings › Speech › Import. If Audie can&rsquo;t get permission to record calls or the microphone, your IT team manages that setting and has to allow Audie. On a work PC, IT may need to allow the installer.</p></details>
     </div>
   </section>
 
@@ -215,6 +218,7 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
     <img class="icon" src="icon-apricot.png" width="160" height="160" alt="Audie app icon">
     <h2>Try Audie in your<br>next meeting.</h2>
     <a class="btn" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip">Get Audie for Mac</a>
+    <p class="seesteps"><a href="start.html">See the steps</a></p>
     <p class="mail">Questions or problems? <a href="feedback.html">Write to the developer</a>.</p>
   </section>
 </main>
@@ -226,6 +230,8 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
 <style>
 .ico-win { display:inline-block; width:.95em; height:.95em; margin-right:.45em; vertical-align:-.1em; fill:currentColor; }
 .alt-os { margin-top:6px; font-size:14px; color:var(--gray); }
+.seesteps { margin-top:8px; font-size:14px; } .seesteps a, .close .seesteps a { color:var(--acc-ink); font-weight:600; text-decoration:none; }
+.close .seesteps { margin-top:16px; font-size:16px; }
 .alt-os a { color:var(--acc-ink); font-weight:600; text-decoration:none; }
 .smartscreen { max-width:520px; margin:18px auto 0; padding:14px 18px; border-radius:14px; background:#F5F5F7; border:1px solid var(--line); font-size:14px; line-height:1.5; color:var(--gray); text-align:left; }
 </style>

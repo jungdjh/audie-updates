@@ -125,10 +125,11 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
     // On a phone or tablet, the Mac download can't run. Offer to send the link to yourself instead (Fable 12/3).
     (function(){const mob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)&&!matchMedia("(pointer:fine)").matches);
      if(!mob)return;const b=document.querySelector(".ribbon .pill"),r=document.getElementById("req"),d=document.querySelector(".top .dl");
-     const mail="mailto:?subject="+encodeURIComponent("Audie for Mac")+"&body="+encodeURIComponent("https://heyaudie.me/invite.html");
-     document.querySelectorAll(".ribbon .pill, .close .btn").forEach(e=>{e.textContent="Send the link to my Mac";e.href=mail});
-     r.textContent="Audie runs on a Mac (M1 or later). Open this page there to download.";if(d)d.style.display="none";})();
+     const mail="mailto:?subject="+encodeURIComponent("Audie")+"&body="+encodeURIComponent("https://heyaudie.me/invite.html");
+     document.querySelectorAll(".ribbon .pill, .close .btn").forEach(e=>{e.textContent="Send the link to my computer";e.href=mail});
+     r.textContent="Audie runs on a Mac (M1 or later) or a Windows PC. Open this page there to download.";if(d)d.style.display="none";})();
     </script>
+    <div class="seesteps"><a href="start.html">See the steps</a></div>
       </section>
 
   <section class="block col band g">
@@ -173,6 +174,8 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
       </ol>
     </div>
     <a class="btn" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip">Get Audie for Mac</a>
+    <p class="seesteps"><a href="start.html">Then follow the steps, with pictures →</a></p>
+    <p class="seesteps" style="margin-top:8px"><a href="feedback.html">Tell me what broke or helped</a></p>
   </section>
 </main>
 
@@ -184,6 +187,8 @@ h1,h2,.lead,p.copy { text-wrap:balance; }
 <style>
 .ico-win { display:inline-block; width:.95em; height:.95em; margin-right:.45em; vertical-align:-.1em; fill:currentColor; }
 .alt-os { margin-top:6px; font-size:14px; color:var(--gray); }
+.seesteps { margin-top:8px; font-size:14px; } .seesteps a, .close .seesteps a { color:var(--acc-ink); font-weight:600; text-decoration:none; }
+.close .seesteps { margin-top:16px; font-size:16px; }
 .alt-os a { color:var(--acc-ink); font-weight:600; text-decoration:none; }
 .smartscreen { max-width:520px; margin:18px auto 0; padding:14px 18px; border-radius:14px; background:#F5F5F7; border:1px solid var(--line); font-size:14px; line-height:1.5; color:var(--gray); text-align:left; }
 </style>
