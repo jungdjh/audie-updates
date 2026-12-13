@@ -24,11 +24,20 @@
     <span><b>4</b> After: Claude writes your report</span>
   </div>
 
-  <h2>Which Claude do you use?</h2>
+  <div class="get">
+    <a class="go" id="dl" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span id="dlw">Download for Mac</span></a>
+    <div class="info">
+      <b>Step 1: download Audie</b>
+      <span id="dlm">Free · 5.8 MB · M1 Mac or later, macOS 14.2+</span>
+      <span id="dlo">On Windows? <a href="start.html?os=windows">Windows version</a></span>
+    </div>
+  </div>
+
+  <h2>Step 2: which Claude do you use?</h2>
   <div class="picks">
-    <a class="pick" href="mac-browser.html"><div class="ic">🌐</div><b>Claude in a browser</b><span>claude.ai in Chrome, Safari or Edge</span><em>Show me the steps →</em></a>
-    <a class="pick" href="mac-app.html"><div class="ic">💬</div><b>Claude app</b><span>The Claude app on your Mac</span><em>Show me the steps →</em></a>
-    <a class="pick" href="mac-code.html"><div class="ic">⌨️</div><b>Claude Code</b><span>In Terminal or the Claude app's Code tab</span><em>Show me the steps →</em></a>
+    <a class="pick" href="mac-browser.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></div><b>Claude in a browser</b><span>claude.ai in Chrome, Safari or Edge</span><em>Show me the steps →</em></a>
+    <a class="pick" href="mac-app.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"></path></svg></div><b>Claude app</b><span>The Claude app on your Mac</span><em>Show me the steps →</em></a>
+    <a class="pick" href="mac-code.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9l3 3-3 3M12 15h5"></path></svg></div><b>Claude Code</b><span>In Terminal or the Claude app's Code tab</span><em>Show me the steps →</em></a>
   </div>
 
   <details class="notsure" open>
@@ -60,6 +69,10 @@ var w=document.querySelector(".wrap"),h=w.innerHTML;
  ["Text in Terminal,","Text in PowerShell or Windows Terminal,"],
  ["Free · M1 Mac or later · macOS 14.2 or later · Also on Windows.","Free · Windows 10 or 11, 64-bit · Also on Mac."]
 ].forEach(function(p){h=h.split(p[0]).join(p[1]);});w.innerHTML=h;
+document.getElementById("dl").href="https://github.com/jungdjh/audie-updates/releases/download/windows-beta/Audie-win-Setup.exe";
+document.getElementById("dlw").textContent="Download for Windows";
+document.getElementById("dlm").textContent="Free · Windows 10 or 11, 64-bit · beta";
+document.getElementById("dlo").innerHTML='On a Mac? <a href="start.html?os=mac">Mac version</a>';
 document.querySelector(".sw").innerHTML='On a Mac? <a href="start.html?os=mac">Switch</a>';})();
 </script>
 </body></html>

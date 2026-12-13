@@ -81,3 +81,13 @@ h1,h2{font-family:"Space Grotesk","Space Grotesk Fallback",Arial,sans-serif}
 .term .bar i{width:10px;height:10px;border-radius:50%;background:#555}.term .bar b{flex:1;text-align:center;margin-right:40px;font-weight:500}
 .term pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font:inherit}
 .term .u{color:#fff}.term .d{color:#8f8f8f}.term .o{color:#e8956a}.term .g{color:#7fd18b}.term .h{font-weight:700;color:#fff}
+
+/* Start page: download first (12/13) */
+.get{margin-top:30px;display:flex;align-items:center;gap:22px;padding:18px 22px;border:1.5px solid var(--acc);border-radius:16px;box-shadow:0 0 0 4px var(--panel)}
+.get .go{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
+.get .go:hover{background:#000}
+.get .go svg{width:18px;height:18px}
+.get .info{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--gray)}
+.get .info b{font-size:16px;color:var(--ink)}
+.pick .ic svg{width:22px;height:22px;color:var(--acc-ink)}
+@media (max-width:720px){.get{flex-direction:column;align-items:flex-start;gap:14px}}
