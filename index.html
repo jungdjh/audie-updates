@@ -323,11 +323,15 @@ a { color:var(--acc); }
  document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.go)});
  document.querySelector(".brand").onclick=e=>{e.preventDefault();go(1)};
  // One wheel gesture = one chapter: lock until the gesture has gone quiet (trackpads keep sending events).
+ // Slow trackpad scrolls send many tiny steps, so they add up until they're worth one chapter.
+ let acc=0;
  addEventListener("wheel",e=>{
   if(cur===7&&(qa.scrollTop>0||e.deltaY>0))return; // the questions page scrolls on its own
-  const now=performance.now(); clearTimeout(quiet); quiet=setTimeout(()=>lockUntil=0,180);
-  if(now<lockUntil||Math.abs(e.deltaY)<6)return;
-  lockUntil=now+100000; go(cur+(e.deltaY>0?1:-1));
+  const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+  const now=performance.now(); clearTimeout(quiet); quiet=setTimeout(()=>{lockUntil=0;acc=0},180);
+  if(now<lockUntil)return;
+  acc+=dy; if(Math.abs(acc)<25)return;
+  lockUntil=now+100000; const d=acc>0?1:-1; acc=0; go(cur+d);
  },{passive:true});
  addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest("input,summary,textarea"))return;
