@@ -25,7 +25,7 @@
 :root { --paper:#FAF8F5; --ink:#1D1D1F; --gray:#6E6E73; --line:#E8E6E1; --acc:#B9521A; --tint:#FBEDE3;
   --ease:cubic-bezier(0.65,0,0.35,1); --cam:900ms; --ms:1; --my:0px; --k:1; color-scheme:light; }
 * { box-sizing:border-box; margin:0; padding:0; }
-html, body { height:100%; overflow:hidden; background:var(--paper); }
+html, body { height:100%; overflow:hidden; overscroll-behavior:none; background:var(--paper); }
 body { color:var(--ink); font:16px/1.5 Inter,"Inter Fallback",-apple-system,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
 a { color:var(--acc); }
 .hd { font-family:"Space Grotesk","Space Grotesk Fallback",Arial,sans-serif; font-weight:700; letter-spacing:-.03em; text-wrap:balance; }
@@ -303,7 +303,7 @@ a { color:var(--acc); }
 (function(){
  const N=7, NAMES=["record","voices","names","claude","private","download","faq"], ALIAS={start:7,questions:7,get:6};
  const qa=document.getElementById("c7"), tabs=[...document.querySelectorAll(".tabs button")];
- let cur=0, lockUntil=0, quiet;
+ let cur=0;
  function fit(){ // narrow screens: scale the window to fit under the words
   const W=innerWidth,H=innerHeight; document.documentElement.style.setProperty("--k",Math.min(1,.52*W/760,(H-170)/520).toFixed(3));
   const small=matchMedia("(max-width:900px), (max-height:560px)").matches; if(!small)return;
@@ -322,16 +322,20 @@ a { color:var(--acc); }
  tabs.forEach(b=>b.onclick=()=>go(+b.dataset.c));
  document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.go)});
  document.querySelector(".brand").onclick=e=>{e.preventDefault();go(1)};
- // One wheel gesture = one chapter: lock until the gesture has gone quiet (trackpads keep sending events).
- // Slow trackpad scrolls send many tiny steps, so they add up until they're worth one chapter.
- let acc=0;
+ // Wheel and trackpad: one push = one chapter. After a move, wait 650 ms and ignore the
+ // trackpad's coasting (steps that keep shrinking); a new push (steps growing again) or a pause starts the next move.
+ // Slow scrolls send tiny steps, so they add up until they're worth one chapter.
+ let acc=0, lockUntil2=0, last=0; const hist=[];
+ const avg=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length);
  addEventListener("wheel",e=>{
   if(cur===7&&(qa.scrollTop>0||e.deltaY>0))return; // the questions page scrolls on its own
-  const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
-  const now=performance.now(); clearTimeout(quiet); quiet=setTimeout(()=>{lockUntil=0;acc=0},180);
-  if(now<lockUntil)return;
+  const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1), now=performance.now();
+  if(now-last>160)hist.length=0; last=now;
+  hist.push(Math.abs(dy)); if(hist.length>10)hist.shift();
+  const coasting=hist.length>=10&&avg(hist.slice(5))<avg(hist.slice(0,5))*0.9;
+  if(now<lockUntil2||coasting){acc=0;return}
   acc+=dy; if(Math.abs(acc)<25)return;
-  lockUntil=now+100000; const d=acc>0?1:-1; acc=0; go(cur+d);
+  const d=acc>0?1:-1; acc=0; lockUntil2=now+650; go(cur+d);
  },{passive:true});
  addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest("input,summary,textarea"))return;
