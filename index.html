@@ -4,26 +4,29 @@
 <script>if(location.hostname==="jungdjh.github.io")location.replace("https://heyaudie.me"+location.pathname.replace(/^\/audie-updates/,"")+location.search+location.hash)</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audie: Meetings, Ready for Claude</title>
-<meta name="description" content="Audie records your meetings and transcribes them on your computer. No bot joins the call. Connect Claude in one click. Free while in testing.">
-<!-- Chapter layout (David 12/16: "Yes, build it", from design/site-chapters-mock-2026-12-16.html; Cowork reference #1).
-     One full-screen chapter at a time; tabs along the bottom; the Audie window stays and the camera moves.
-     Camera: cubic-bezier(0.65,0,0.35,1) 900 ms. Text: 24 px rise over 500 ms from 200 ms. Reduced motion: cut.
-     Fonts: Space Grotesk 700 + Inter. Windows visitors get Windows text (data-win), preview with ?os=windows. -->
+<title>Audie: Give Your Claude Ears</title>
+<meta name="description" content="Audie records your meetings and transcribes them on your computer, so Claude knows what was said. No bot joins the call. Free while in testing.">
+<!-- Chapter site with the "Claude gets ears" animation (Cowork 12/16 10:02; David: "Yes, build it" on
+     design/site-ears-mock-2026-12-16.html). One laptop stays on screen; each chapter adds one layer, nothing resets.
+     Motion: layer in 600 ms cubic-bezier(0.22,1,0.36,1); snap 500 ms cubic-bezier(0.34,1.56,0.64,1);
+     moves 900 ms cubic-bezier(0.65,0,0.35,1); sound dots 1.6 s linear loop; text 24 px rise 500 ms from 200 ms.
+     Reduced motion: layers just appear, no loops. Windows text via data-win; preview with ?os=windows. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="icon-apricot.png">
-<meta property="og:title" content="Audie: meetings, ready for Claude">
-<meta property="og:description" content="Recorded and transcribed on your computer. Claude writes the summary.">
+<meta property="og:title" content="Audie: give your Claude ears">
+<meta property="og:description" content="Recorded and transcribed on your computer. Claude knows what was said in your meetings.">
 <meta property="og:image" content="https://heyaudie.me/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face { font-family:"Inter Fallback"; src:local("Arial"),local("ArialMT"); size-adjust:106.8%; ascent-override:90.8%; descent-override:22.5%; line-gap-override:0%; }
 @font-face { font-family:"Space Grotesk Fallback"; font-weight:700; src:local("Arial Bold"),local("Arial-BoldMT"); size-adjust:101.6%; ascent-override:96.5%; descent-override:28.5%; line-gap-override:0%; }
 :root { --paper:#FAF8F5; --ink:#1D1D1F; --gray:#6E6E73; --line:#E8E6E1; --acc:#B9521A; --tint:#FBEDE3;
-  --ease:cubic-bezier(0.65,0,0.35,1); --cam:900ms; --ms:1; --my:0px; --k:1; color-scheme:light; }
+  --c1:#B9521A; --c2:#3D6FB5; --c3:#5E8F4E;
+  --in:cubic-bezier(0.22,1,0.36,1); --snap:cubic-bezier(0.34,1.56,0.64,1); --move:cubic-bezier(0.65,0,0.35,1);
+  --k:1; --tx:0px; --ty:0px; color-scheme:light; }
 * { box-sizing:border-box; margin:0; padding:0; }
 html, body { height:100%; overflow:hidden; overscroll-behavior:none; background:var(--paper); }
 body { color:var(--ink); font:16px/1.5 Inter,"Inter Fallback",-apple-system,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
@@ -38,77 +41,116 @@ a { color:var(--acc); }
 .top nav a { color:var(--gray); text-decoration:none; } .top nav a:hover { color:var(--ink); }
 .top nav a.dl { color:#fff; background:var(--ink); font-weight:600; padding:9px 16px; border-radius:999px; }
 
-/* stage + camera */
-.stage { position:fixed; inset:0; perspective:1800px; perspective-origin:50% 45%; pointer-events:none; }
-.cam { position:absolute; left:50%; top:50%; width:760px; height:520px; margin:-260px 0 0 -380px; transform-style:preserve-3d;
-  transition:transform var(--cam) var(--ease), opacity 500ms var(--ease); }
-.mac { position:absolute; inset:-70px -90px; border:1.5px dashed var(--acc); border-radius:28px; opacity:0; transition:opacity 600ms var(--ease); }
-.mac span { position:absolute; top:-12px; left:28px; background:var(--paper); padding:0 10px; font:600 13px Inter,"Inter Fallback",sans-serif; color:var(--acc); }
+/* ---------- the scene: one laptop; each chapter adds a layer ---------- */
+.scene { position:fixed; left:50%; top:50%; width:640px; height:540px; margin:-270px 0 0 -320px; pointer-events:none;
+  transform:translate(calc(21vw + 75px * var(--k)), 20px) scale(var(--k)); transform-origin:50% 50%; transition:opacity 500ms var(--in); }
+.laptop { position:absolute; left:40px; top:60px; width:560px; }
+.screen { position:relative; height:350px; background:#1D1D1F; border-radius:16px 16px 6px 6px; padding:12px; }
+.glass { position:relative; height:100%; background:#fff; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; }
+.base { height:16px; margin:0 -36px; background:linear-gradient(#DAD7D1,#C9C5BE); border-radius:0 0 18px 18px; }
+.base:after { content:""; display:block; width:90px; height:6px; margin:0 auto; background:#BDB9B2; border-radius:0 0 6px 6px; }
+.cl-bar { height:34px; flex:none; display:flex; align-items:center; gap:8px; padding:0 12px; border-bottom:1px solid var(--line); font-weight:600; font-size:13px; }
+.cl-bar b { width:9px; height:9px; border-radius:50%; background:#E5E3DF; display:block; }
+.cl-bar span { margin-left:6px; }
+.chat { flex:1; padding:12px 14px; display:flex; flex-direction:column; gap:8px; font-size:13px; line-height:1.45; justify-content:flex-end; overflow:hidden; }
+.me { align-self:flex-end; max-width:80%; background:#EEEBE3; border-radius:12px; padding:6px 11px; }
+.ai { max-width:86%; }
+.qmark { position:absolute; right:16px; top:44px; width:44px; height:44px; border-radius:50%; background:var(--tint); color:var(--acc); display:grid; place-items:center;
+  font:700 26px "Space Grotesk","Space Grotesk Fallback",Arial,sans-serif; transition:opacity 400ms var(--in), transform 400ms var(--in); }
+.q-after { display:none; }
+.st1 .q-before { display:none; } .st1 .q-after { display:block; }
+.st1 .qmark { opacity:0; transform:scale(.6); }
 
-/* the Audie window (drawn from the 0.5.58 live list; made-up meeting) */
-.win { position:absolute; inset:0; background:#fff; border-radius:14px; border:1px solid #DCD9D3;
-  box-shadow:0 1px 2px rgba(0,0,0,.06),0 30px 60px -20px rgba(40,30,20,.25); overflow:hidden; display:flex; flex-direction:column; font-size:14px; }
-.bar { height:52px; display:flex; align-items:center; gap:12px; padding:0 16px; border-bottom:1px solid var(--line); flex:none; }
-.dots { display:flex; gap:7px; } .dots b { width:12px; height:12px; border-radius:50%; background:#E5E3DF; display:block; }
-.title { font-weight:600; } .time { font-weight:500; font-size:13px; color:var(--gray); font-variant-numeric:tabular-nums; }
-.sp { flex:1; }
-.chip { font-size:12px; font-weight:500; color:var(--gray); display:flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line); border-radius:999px; }
-.chip i { width:7px; height:7px; border-radius:50%; background:#2E9E5B; display:block; }
-.stop { width:30px; height:30px; border-radius:50%; background:#D93A2B; display:grid; place-items:center; transition:box-shadow 500ms; }
-.stop:after { content:""; width:10px; height:10px; border-radius:2px; background:#fff; }
-.body { flex:1; display:flex; min-height:0; }
-.list { flex:1; padding:14px 20px; overflow:hidden; }
-.row { display:flex; gap:12px; padding:10px 0; transition:background 500ms; }
-.av { width:30px; height:30px; border-radius:50%; flex:none; display:grid; place-items:center; font-weight:600; font-size:13px; color:#fff; transition:background 500ms; }
-.who { font-weight:600; font-size:13px; } .who .t { font-weight:400; color:var(--gray); margin-left:8px; font-size:12px; }
-.txt { color:#333; margin-top:1px; }
-.people { width:200px; border-left:1px solid var(--line); padding:14px 16px; flex:none; background:#FCFBF9; }
-.people h4 { font-size:12px; font-weight:600; color:var(--gray); text-transform:uppercase; letter-spacing:.04em; margin-bottom:10px; }
-.p { display:flex; align-items:center; gap:10px; padding:7px 8px; margin:0 -8px; border-radius:8px; font-weight:500; font-size:13px; transition:background 500ms; }
-.p .av { width:22px; height:22px; font-size:11px; } .p small { margin-left:auto; color:var(--gray); font-size:11px; }
-.nm { position:relative; display:inline-block; }
-.nm .a, .nm .b { transition:opacity 400ms var(--ease) 600ms; }
-.nm .b { position:absolute; left:0; top:0; opacity:0; white-space:nowrap; }
-.named .nm .a { opacity:0; position:absolute; } .named .nm .b { opacity:1; position:static; }
-.c1 { background:#B9521A; } .c2 { background:#3D6FB5; } .c3 { background:#5E8F4E; } .c0 { background:#8A8780; }
+/* the meeting: three call tiles */
+.call { position:absolute; left:-150px; top:120px; display:flex; flex-direction:column; gap:10px; }
+.tile { width:92px; height:56px; border-radius:10px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; gap:8px; padding:0 10px; font-size:12px; font-weight:600; }
+.tile i { width:24px; height:24px; border-radius:50%; display:block; flex:none; }
+.tile:nth-child(1) i { background:var(--c1); } .tile:nth-child(2) i { background:var(--c2); } .tile:nth-child(3) i { background:var(--c3); }
+.tile .nm { color:var(--gray); font-weight:500; } .tile .who { display:none; }
+.st3 .tile .nm { display:none; } .st3 .tile .who { display:inline; }
 
-/* Claude card (chapter 4) */
-.claude { position:absolute; right:24px; bottom:-28px; width:330px; background:#FAF9F5; border:1px solid #E6E2DA; border-radius:14px;
-  box-shadow:0 24px 50px -16px rgba(40,30,20,.3); padding:14px; font-size:13px; line-height:1.45; opacity:0; transform:translate3d(0,24px,60px);
-  transition:opacity 500ms var(--ease) 200ms, transform 500ms var(--ease) 200ms; }
-.claude .cl-top { font-weight:600; font-size:12px; color:var(--gray); margin-bottom:10px; }
-.claude .me { margin-left:auto; width:fit-content; max-width:85%; background:#EEEBE3; border-radius:12px; padding:6px 11px; }
-.claude .tool { font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--gray); display:flex; align-items:center; gap:6px; margin:10px 0 6px; }
-.claude .tool:before { content:""; width:7px; height:7px; border-radius:4px; background:#5DA36A; }
+/* sound: before the ears it bounces off; after, it flows in */
+.sound { position:absolute; left:-48px; top:150px; width:100px; height:90px; }
+.sound i { position:absolute; left:0; width:8px; height:8px; border-radius:50%; opacity:0; animation:bounce 1.6s linear infinite; }
+.sound i:nth-child(3n+1) { top:10px; background:var(--c1); } .sound i:nth-child(3n+2) { top:40px; background:var(--c2); } .sound i:nth-child(3n) { top:70px; background:var(--c3); }
+.sound i:nth-child(2) { animation-delay:.4s; } .sound i:nth-child(3) { animation-delay:.8s; } .sound i:nth-child(4) { animation-delay:1.2s; }
+.sound i:nth-child(5) { animation-delay:.2s; } .sound i:nth-child(6) { animation-delay:.6s; }
+@keyframes bounce { 0% { opacity:0; transform:translateX(0); } 15% { opacity:1; } 55% { opacity:1; transform:translateX(70px); } 100% { opacity:0; transform:translate(10px,-30px); } }
+.st1 .sound i { animation-name:flow; }
+@keyframes flow { 0% { opacity:0; transform:translate(0,0); } 15% { opacity:1; } 100% { opacity:0; transform:translate(96px,calc(40px - var(--y,0px))); } }
+
+/* Audie's ears */
+.ear { position:absolute; top:150px; width:34px; height:84px; border-radius:17px; background:var(--acc); box-shadow:0 6px 16px rgba(185,82,26,.25);
+  opacity:0; transform:scale(.6);
+  transition:opacity 300ms var(--in), transform 500ms var(--snap), left 900ms var(--move), top 900ms var(--move), width 900ms var(--move), height 900ms var(--move), border-radius 900ms var(--move); }
+.ear.l { left:22px; } .ear.r { left:584px; }
+.ear:after { content:""; position:absolute; inset:22px 10px; border-radius:8px; background:rgba(255,255,255,.28); }
+.st1 .ear { opacity:1; transform:scale(1); }
+
+/* voices: one lane per person */
+.lanes { flex:none; height:0; overflow:hidden; border-top:1px solid transparent; transition:height 600ms var(--in), border-color 600ms; }
+.st2 .lanes { height:118px; border-top-color:var(--line); }
+.lane { position:relative; height:30px; margin:8px 14px 0; display:flex; align-items:center; }
+.lane .bars { display:flex; gap:4px; margin-left:78px; flex:1; }
+.lane .bar { height:10px; border-radius:5px; opacity:.85; display:block; }
+.lane:nth-child(1) .bar { background:var(--c1); } .lane:nth-child(2) .bar { background:var(--c2); } .lane:nth-child(3) .bar { background:var(--c3); }
+.lane .lab { position:absolute; left:0; top:6px; font-weight:600; font-size:11px; color:var(--gray); transition:opacity 200ms; }
+.lane .tag { position:absolute; left:0; top:4px; font-weight:600; font-size:11px; color:#fff; padding:2px 8px; border-radius:999px; opacity:0; transform:translateY(-24px);
+  transition:opacity 300ms var(--in), transform 500ms var(--snap); }
+.lane:nth-child(1) .tag { background:var(--c1); } .lane:nth-child(2) .tag { background:var(--c2); transition-delay:120ms; } .lane:nth-child(3) .tag { background:var(--c3); transition-delay:240ms; }
+.st3 .lane .tag { opacity:1; transform:none; } .st3 .lane .lab { opacity:0; }
+
+/* Claude answers; the ding (a picture until clicked: browsers only play sound after a click) */
+.layer { display:none; opacity:0; transform:translateY(16px); }
+.st4 .layer { display:block; animation:layer 600ms var(--in) both; }
+.st4 .ans4 { animation-delay:500ms; }
+@keyframes layer { to { opacity:1; transform:none; } }
+.ding { position:absolute; right:10px; top:4px; width:26px; height:26px; border-radius:50%; background:var(--acc); display:grid; place-items:center; transform:scale(0);
+  transition:transform 400ms var(--snap) 900ms; cursor:pointer; pointer-events:auto; border:0; }
+.ding svg { width:15px; height:15px; fill:#fff; }
+.ding:before { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--acc); opacity:0; }
+.st4 .ding { transform:scale(1); }
+.st4 .ding:before { animation:ring 600ms ease-out 1300ms 1 both; }
+@keyframes ring { from { opacity:.8; transform:scale(1); } to { opacity:0; transform:scale(1.9); } }
+
+/* private: a boundary closes around the laptop; the cloud stays out */
+.fence { position:absolute; inset:-30px -40px -40px -190px; border:1.5px dashed var(--acc); border-radius:40px; background:rgba(251,237,227,.35);
+  opacity:0; transform:scale(1.25); transition:opacity 600ms var(--in), transform 900ms var(--move); }
+.st5 .fence { opacity:1; transform:scale(1); }
+.fence span { position:absolute; left:28px; top:-12px; background:var(--paper); padding:0 10px; font-weight:600; font-size:13px; color:var(--acc); }
+.cloud { position:absolute; left:300px; top:-110px; opacity:0; transition:opacity 600ms var(--in); }
+.st5 .cloud { opacity:.5; }
+.cloud svg { width:90px; height:56px; fill:none; stroke:var(--gray); stroke-width:2; }
+.cloud:after { content:""; position:absolute; left:-10px; right:-10px; top:50%; height:2px; background:var(--gray); transform:rotate(-20deg); }
+
+/* get Audie: the ears lift off and become the download button */
+.st6 .ear { left:var(--bx); top:var(--by); width:var(--bw); height:var(--bh,56px); border-radius:28px; transform:none; }
+.st6 .ear.l { opacity:0; transition:left 900ms var(--move), top 900ms var(--move), width 900ms var(--move), height 900ms var(--move), border-radius 900ms var(--move), opacity 200ms linear 850ms; }
+.st6 .ear.r { opacity:0; }
+.c6 .btn { opacity:0; transition:opacity 200ms linear 800ms; }
+.ch6 .c6 .btn { opacity:1; }
+.ch7 .scene { opacity:0; }
 
 /* chapter text */
 .copy { position:fixed; left:7vw; top:50%; width:min(440px,36vw); z-index:3; }
 .copy section { position:absolute; top:0; left:0; width:100%; transform:translateY(-50%); visibility:hidden; }
 .copy section.on { visibility:visible; }
-.copy section.on > * { animation:rise 500ms var(--ease) 200ms both; }
+.copy section.on > * { animation:rise 500ms var(--in) 200ms both; }
 @keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
 .n { font-weight:600; font-size:13px; color:var(--acc); margin-bottom:14px; }
-.copy .hd { font-size:clamp(38px,4vw,56px); line-height:1.04; margin-bottom:18px; }
+.copy .hd { font-size:clamp(36px,3.8vw,54px); line-height:1.05; margin-bottom:16px; }
 .copy p { font-size:18px; color:var(--gray); text-wrap:pretty; }
-.btn { display:inline-flex; align-items:center; margin-top:26px; background:var(--acc); color:#fff; text-decoration:none; font-weight:600; font-size:16px; padding:13px 24px; border-radius:999px; white-space:nowrap; }
+.copy p.key { color:var(--ink); font-weight:600; margin-top:12px; }
+.btn { display:inline-flex; align-items:center; margin-top:26px; background:var(--acc); color:#fff; text-decoration:none; font-weight:600; font-size:16px; padding:15px 26px; border-radius:999px; white-space:nowrap; }
 .btn:hover { filter:brightness(1.07); }
 .ico-win { display:inline-block; width:.95em; height:.95em; margin-right:.45em; vertical-align:-.1em; fill:currentColor; }
-
-/* chapter 6: get Audie */
-.specs { position:fixed; right:7vw; top:50%; transform:translateY(-50%); width:min(380px,40vw); z-index:3; visibility:hidden; opacity:0; transition:opacity 500ms var(--ease), visibility 0s 500ms; }
-.ch6 .specs { visibility:visible; opacity:1; transition:opacity 500ms var(--ease) 300ms; }
-.specs .hd { font-size:44px; line-height:1.04; margin-bottom:16px; }
-.specs table { width:100%; border-collapse:collapse; font-size:14px; }
-.specs td { padding:10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
-.specs td:first-child { color:var(--gray); width:38%; }
-.turn { margin-top:16px; display:flex; align-items:center; gap:12px; font-size:13px; font-weight:500; color:var(--gray); }
-.turn input { flex:1; accent-color:var(--acc); }
-.more { margin-top:14px; font-size:14px; color:var(--gray); } .more a { font-weight:600; text-decoration:none; }
+.facts { margin-top:14px; font-size:14px; color:var(--gray); }
+.facts a { font-weight:600; text-decoration:none; }
 .smartscreen { margin-top:14px; padding:12px 16px; border-radius:12px; background:#fff; border:1px solid var(--line); font-size:13px; color:var(--gray); }
 
-/* chapter 7: questions (its own scroll) */
-.qa { position:fixed; top:72px; bottom:64px; left:0; right:0; overflow-y:auto; z-index:4; visibility:hidden; opacity:0; transition:opacity 500ms var(--ease), visibility 0s 500ms; }
-.ch7 .qa { visibility:visible; opacity:1; transition:opacity 500ms var(--ease) 300ms; }
+/* questions (its own scroll) */
+.qa { position:fixed; top:72px; bottom:64px; left:0; right:0; overflow-y:auto; z-index:4; visibility:hidden; opacity:0; transition:opacity 500ms var(--in), visibility 0s 500ms; }
+.ch7 .qa { visibility:visible; opacity:1; transition:opacity 500ms var(--in) 300ms; }
 .qa-in { max-width:1040px; margin:0 auto; padding:40px 24px 48px; display:grid; grid-template-columns:1fr 1.3fr; gap:64px; }
 .qa .hd { font-size:36px; line-height:1.08; margin-bottom:20px; }
 .steps { list-style:none; counter-reset:s; }
@@ -116,6 +158,7 @@ a { color:var(--acc); }
 .steps li:first-child { border-top:0; padding-top:0; }
 .steps li::before { content:"0" counter(s); font:600 14px "Space Grotesk","Space Grotesk Fallback",Arial,sans-serif; color:var(--acc); }
 .steps b { display:block; font-weight:600; } .steps span { display:block; color:var(--gray); font-size:15px; }
+.more { margin-top:14px; font-size:14px; } .more a { font-weight:600; text-decoration:none; }
 .faq details { border-top:1px solid var(--line); }
 .faq summary { cursor:pointer; list-style:none; padding:14px 0; font-weight:600; display:flex; justify-content:space-between; gap:16px; }
 .faq summary::-webkit-details-marker { display:none; }
@@ -126,119 +169,91 @@ a { color:var(--acc); }
 .fine p { margin-bottom:8px; } .fine a { color:inherit; }
 
 /* chapter tabs */
-.tabs { position:fixed; left:0; right:0; bottom:0; height:64px; display:flex; justify-content:center; gap:34px; align-items:center; border-top:1px solid var(--line); background:rgba(250,248,245,.92); z-index:6; overflow-x:auto; scrollbar-width:none; }
+.tabs { position:fixed; left:0; right:0; bottom:0; height:64px; display:flex; justify-content:center; gap:30px; align-items:center; border-top:1px solid var(--line); background:rgba(250,248,245,.92); z-index:6; overflow-x:auto; scrollbar-width:none; }
 .tabs::-webkit-scrollbar { display:none; }
 .tabs button { all:unset; cursor:pointer; font-size:13px; font-weight:500; color:var(--gray); padding:8px 0; position:relative; white-space:nowrap; }
 .tabs button:focus-visible { outline:2px solid var(--acc); outline-offset:4px; border-radius:2px; }
-.tabs button:after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--ink); transform:scaleX(0); transition:transform 400ms var(--ease); }
+.tabs button:after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--ink); transform:scaleX(0); transition:transform 400ms var(--move); }
 .tabs button[aria-selected="true"] { color:var(--ink); } .tabs button[aria-selected="true"]:after { transform:scaleX(1); }
-
-/* camera per chapter (desktop) */
-.ch1 .cam { transform:translate3d(20vw,0,0) rotateY(-14deg) rotateX(4deg) scale(calc(.92*var(--k))); }
-.ch1 .stop { box-shadow:0 0 0 6px rgba(217,58,43,.15); }
-.ch1 .row .av { background:#8A8780; }
-.ch2 .cam { transform:translate3d(20vw,4vh,-60px) rotateX(48deg) rotateZ(-8deg) scale(calc(1.02*var(--k))); }
-.ch3 .cam { transform:translate3d(21vw,0,40px) rotateY(-20deg) scale(var(--k)); }
-.ch3 .p.pr, .ch3 .row.pr { background:var(--tint); } .row.pr { margin:0 -20px; padding:10px 20px; }
-.ch4 .cam { transform:translate3d(19vw,-4vh,-80px) rotateY(-10deg) scale(calc(.86*var(--k))); }
-.ch4 .claude { opacity:1; transform:translate3d(0,0,60px); }
-.ch5 .cam { transform:translate3d(20vw,2vh,-260px) scale(calc(.72*var(--k))); }
-.ch5 .mac { opacity:1; }
-.ch6 .cam { transform:translate3d(-16vw,0,-120px) rotateY(var(--turn,18deg)) scale(calc(.78*var(--k))); }
-.ch7 .cam { transform:translate3d(0,8vh,-400px) scale(.6); opacity:0; }
 
 @media (max-width:600px) { .top nav a.dl { display:none; } }
 @media (prefers-reduced-motion:reduce) {
-  .cam, .mac, .specs, .qa, .claude, .nm .a, .nm .b, .tabs button:after { transition:none !important; }
-  .copy section.on > * { animation:none !important; }
+  *, *:before, *:after { transition:none !important; animation:none !important; }
+  .st1 .sound i { opacity:.8; } .st4 .layer { opacity:1; transform:none; } .ch6 .c6 .btn { opacity:1; }
 }
-/* narrow screens and phones: words on top, the window scaled to fit underneath, no 3D */
+/* narrow screens and phones: words on top, the scene scaled underneath */
 @media (max-width:900px), (max-height:560px) {
   .top { padding:0 20px; height:60px; }
   .top nav a:not(.dl) { display:none; }
-  .copy { left:24px; right:24px; width:auto; top:84px; }
+  .copy { left:24px; right:24px; width:auto; top:80px; }
   .copy section { transform:none; }
-  .copy .hd { font-size:32px; margin-bottom:10px; }
+  .copy .hd { font-size:30px; margin-bottom:10px; }
   .copy p { font-size:16px; }
-  .cam, .ch1 .cam, .ch2 .cam, .ch3 .cam, .ch4 .cam, .ch5 .cam { transform:translate3d(0,var(--my),0) scale(var(--ms)); }
-  .ch6 .cam, .ch7 .cam { transform:translate3d(0,var(--my),0) scale(var(--ms)); opacity:0; }
-  .claude { left:auto; right:20px; bottom:20px; width:420px; font-size:17px; }
-  .ch6 .copy { display:none; }
-  .specs { left:24px; right:24px; width:auto; top:76px; transform:none; max-height:calc(100% - 150px); overflow-y:auto; }
-  .specs .hd { font-size:32px; }
-  .turn { display:none; }
+  .scene { transform:translate(var(--tx),var(--ty)) scale(var(--k)); }
   .qa { top:60px; }
   .qa-in { grid-template-columns:1fr; gap:32px; padding-top:20px; }
-  .tabs { justify-content:flex-start; gap:24px; padding:0 20px; }
+  .tabs { justify-content:flex-start; gap:22px; padding:0 20px; }
 }
 </style>
-<body class="ch1">
+<body class="ch0 s0">
 <header class="top">
-  <a class="brand" href="#record"><img src="icon-apricot.png" alt="">Audie</a>
-  <nav><a href="#start" data-go="7">Get started</a><a href="#faq" data-go="7">Questions</a>
+  <a class="brand" href="#start"><img src="icon-apricot.png" alt="">Audie</a>
+  <nav><a href="#faq" data-go="7">Get started</a><a href="#faq" data-go="7">Questions</a>
   <a class="dl js-dl" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip">Download for Mac</a></nav>
 </header>
 
-<div class="stage" aria-hidden="true"><div class="cam">
-  <div class="mac"><span data-win="This PC">This Mac</span></div>
-  <div class="win">
-    <div class="bar"><div class="dots"><b></b><b></b><b></b></div>
-      <div class="title">Planning sync</div><div class="time">12:41</div><div class="sp"></div>
-      <div class="chip"><i></i>Claude connected</div><div class="stop"></div></div>
-    <div class="body">
-      <div class="list">
-        <div class="row"><div class="av c1">Y</div><div><div class="who">You <span class="t">12:02</span></div><div class="txt">Let's start with the launch date. Are we still on for March?</div></div></div>
-        <div class="row"><div class="av c2">M</div><div><div class="who">Maya <span class="t">12:09</span></div><div class="txt">March works if the beta closes by the twentieth.</div></div></div>
-        <div class="row pr"><div class="av c3"><span class="nm"><span class="a">2</span><span class="b">P</span></span></div><div><div class="who"><span class="nm"><span class="a">Speaker 2</span><span class="b">Priya</span></span> <span class="t">12:20</span></div><div class="txt">I can own the beta notes. I'll send them Friday.</div></div></div>
-        <div class="row"><div class="av c2">M</div><div><div class="who">Maya <span class="t">12:31</span></div><div class="txt">Great. Leo, can you check the pricing page?</div></div></div>
-        <div class="row"><div class="av c0">L</div><div><div class="who">Leo <span class="t">12:38</span></div><div class="txt">Yes, I'll look today.</div></div></div>
-      </div>
-      <div class="people"><h4>People · 4</h4>
-        <div class="p"><div class="av c1">Y</div>You<small>18</small></div>
-        <div class="p"><div class="av c2">M</div>Maya<small>11</small></div>
-        <div class="p pr"><div class="av c3"><span class="nm"><span class="a">2</span><span class="b">P</span></span></div><span class="nm"><span class="a">Speaker 2</span><span class="b">Priya</span></span><small>7</small></div>
-        <div class="p"><div class="av c0">L</div>Leo<small>4</small></div>
-      </div>
-    </div>
+<div class="scene" aria-hidden="true">
+  <div class="fence"><span data-win="Your PC">Your Mac</span></div>
+  <div class="cloud"><svg viewBox="0 0 90 56"><path d="M22 50h48a16 16 0 0 0 0-32 22 22 0 0 0-42-4A18 18 0 0 0 22 50z"/></svg></div>
+  <div class="call">
+    <div class="tile"><i></i><span class="nm">Call</span><span class="who">Maya</span></div>
+    <div class="tile"><i></i><span class="nm">Call</span><span class="who">Leo</span></div>
+    <div class="tile"><i></i><span class="nm">Call</span><span class="who">Priya</span></div>
   </div>
-  <div class="claude">
-    <div class="cl-top">Claude</div>
-    <div class="me">What did Maya say about March?</div>
-    <div class="tool">Audie · live transcript</div>
-    <div>March works if the beta closes by the twentieth. Want me to note that as a risk?</div>
+  <div class="sound"><i></i><i style="--y:30px"></i><i style="--y:60px"></i><i></i><i style="--y:30px"></i><i style="--y:60px"></i></div>
+  <div class="laptop">
+    <div class="screen"><div class="glass">
+      <div class="cl-bar"><b></b><b></b><b></b><span>Claude</span></div>
+      <div class="chat">
+        <div class="me">What did we decide in the planning sync?</div>
+        <div class="ai q-before">I wasn't in that meeting, so I don't know what was said.</div>
+        <div class="ai q-after">I'm listening through Audie now. Ask me anything as it goes.</div>
+        <div class="me layer">What did Maya say about March?</div>
+        <div class="ai layer ans4">March works if the beta closes by the twentieth. Priya sends the beta notes Friday.</div>
+      </div>
+      <div class="lanes">
+        <div class="lane"><span class="lab">Speaker 1</span><span class="tag">Maya</span><div class="bars"><i class="bar" style="width:60px"></i><i class="bar" style="width:24px;margin-left:80px"></i><i class="bar" style="width:40px;margin-left:30px"></i></div></div>
+        <div class="lane"><span class="lab">Speaker 2</span><span class="tag">Leo</span><div class="bars"><i class="bar" style="width:40px;margin-left:66px"></i><i class="bar" style="width:52px;margin-left:96px"></i></div></div>
+        <div class="lane"><span class="lab">Speaker 3</span><span class="tag">Priya</span><div class="bars"><i class="bar" style="width:70px;margin-left:110px"></i><i class="bar" style="width:30px;margin-left:40px"></i></div></div>
+      </div>
+      <div class="qmark">?</div>
+      <button class="ding" id="ding" title="Play the ding" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></button>
+    </div></div>
+    <div class="base"></div>
   </div>
-</div></div>
+  <div class="ear l"></div><div class="ear r"></div>
+</div>
 
 <main class="copy">
-  <section data-c="1" id="c1"><div class="n">01 · Record</div><h1 class="hd">Audie records the call. No bot joins.</h1>
-    <p data-win="Audie listens to what your PC plays and to your microphone. Zoom, Teams, Meet or anything else. Nobody new shows up in the meeting.">Audie listens to what your Mac plays and to your microphone. Zoom, Teams, Meet, FaceTime. Nobody new shows up in the meeting.</p>
-    <a class="btn js-dl" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip">Get Audie for Mac</a></section>
-  <section data-c="2" id="c2"><div class="n">02 · Voices</div><h2 class="hd">Audie tells the voices apart.</h2>
+  <section data-c="0"><div class="n">Audie</div><h1 class="hd">Your Claude wasn't in the meeting.</h1>
+    <p>It knows everything except what was said in your meetings.</p>
+    <p class="key">Audie gives Claude ears.</p></section>
+  <section data-c="1"><div class="n">01 · Record</div><h2 class="hd">Audie records the call. No bot joins.</h2>
+    <p data-win="Audie listens to what your PC plays and to your microphone. Zoom, Teams, Meet or anything else. Nobody new shows up in the meeting.">Audie listens to what your Mac plays and to your microphone. Zoom, Teams, Meet, FaceTime. Nobody new shows up in the meeting.</p></section>
+  <section data-c="2"><div class="n">02 · Voices</div><h2 class="hd">Audie tells the voices apart.</h2>
     <p>Each person gets their own line and color while the meeting is still going. The first words show up about two seconds after someone speaks.</p></section>
-  <section data-c="3" id="c3"><div class="n">03 · Names</div><h2 class="hd">Audie keeps the names you give.</h2>
-    <p>Tell Claude &ldquo;Speaker 2 is Priya&rdquo; and every line changes. Mention a word Audie keeps mishearing, and it&rsquo;s spelled right from the next sentence.</p></section>
-  <section data-c="4" id="c4"><div class="n">04 · Claude</div><h2 class="hd">Audie hands the meeting to Claude.</h2>
-    <p>Connect once in Audie&rsquo;s Settings. Then just ask Claude to record. Ask what was said while the meeting is going, and Claude writes the summary when it ends. Claude Code works too.</p></section>
-  <section data-c="5" id="c5"><div class="n">05 · Private</div><h2 class="hd" data-win="Audie keeps the audio on your PC.">Audie keeps the audio on your Mac.</h2>
+  <section data-c="3"><div class="n">03 · Names</div><h2 class="hd">Audie keeps the names you give.</h2>
+    <p>When someone says &ldquo;I'm Maya,&rdquo; Claude names them on its own. Or tell Claude &ldquo;Speaker 3 is Priya&rdquo; and every line changes.</p></section>
+  <section data-c="4"><div class="n">04 · Claude</div><h2 class="hd">Audie hands the meeting to Claude.</h2>
+    <p>Connect once in Audie&rsquo;s Settings. Ask what was said while the meeting is going, and Claude writes the summary when it ends. Claude Code works too.</p>
+    <p class="key">Answers show in your Claude, never in the call.</p></section>
+  <section data-c="5"><div class="n">05 · Private</div><h2 class="hd" data-win="Audie keeps the audio on your PC.">Audie keeps the audio on your Mac.</h2>
     <p>No account and no Audie server. Claude reads a transcript only when you ask.</p></section>
+  <section data-c="6" class="c6"><div class="n">06 · Get Audie</div><h2 class="hd">Give your Claude ears.</h2>
+    <p data-win="Free. Windows 10 or 11, 64-bit, with about 2 GB free.">Free. Macs with Apple silicon (M1 or later) on macOS 14.2 or later, with about 2 GB free.</p>
+    <a class="btn js-dl" id="getbtn" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip">Get Audie for Mac</a>
+    <div class="facts" id="req"><span data-win="">Version 0.5.58, 6.1 MB. </span>Also on <a id="winlink" href="https://github.com/jungdjh/audie-updates/releases/download/windows-beta/Audie-win-Setup.exe">Windows</a> · <a href="start.html">Every step, with pictures</a></div></section>
 </main>
-
-<section class="specs" id="c6" aria-labelledby="h6">
-  <div class="n">06 · Get Audie</div>
-  <h2 class="hd" id="h6">Get Audie. It&rsquo;s free.</h2>
-  <table>
-    <tr data-win=""><td>Version</td><td>Version 0.5.58, 6.1 MB.</td></tr>
-    <tr><td>Runs on</td><td data-win="Windows 10 or 11, 64-bit">Macs with Apple silicon (M1 or later)</td></tr>
-    <tr data-win=""><td>macOS</td><td>14.2 or later</td></tr>
-    <tr><td>Space</td><td>About 2 GB with the speech model</td></tr>
-    <tr><td>Languages</td><td>English and Korean, even mixed</td></tr>
-    <tr><td>Works with</td><td>Claude app, Claude Code, claude.ai</td></tr>
-    <tr><td>Price</td><td>Free while it&rsquo;s tested</td></tr>
-  </table>
-  <div class="turn" aria-hidden="true">Turn <input type="range" min="-40" max="40" value="18" id="turn" tabindex="-1"></div>
-  <a class="btn js-dl" href="https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip">Get Audie for Mac</a>
-  <div class="more" id="req">Also on <a id="winlink" href="https://github.com/jungdjh/audie-updates/releases/download/windows-beta/Audie-win-Setup.exe">Windows</a> · <a href="start.html">Every step, with pictures</a></div>
-</section>
 
 <section class="qa" id="c7" aria-labelledby="h7">
   <div class="qa-in">
@@ -256,6 +271,7 @@ a { color:var(--acc); }
       <h2 class="hd">Questions</h2>
       <details><summary data-win="Which PCs does it run on?">Which Macs does it run on?</summary><p data-win="Windows 10 or 11, 64-bit.">Macs with Apple silicon (M1 or later) on macOS 14.2 or later, with about 2 GB free.</p></details>
       <details><summary>Do I need to tell people I&rsquo;m recording?</summary><p>Yes. Many places require everyone&rsquo;s consent, and your workplace may have its own rules. Audie reminds you every time you start, unless you turn the reminder off.</p></details>
+      <details><summary>Does Claude or Audie say anything in the meeting?</summary><p>No. Audie only listens. Answers show in your own Claude, never in the call.</p></details>
       <details><summary>Does Audie keep people&rsquo;s voices?</summary><p>No. It tells voices apart within one meeting and keeps only the names you give. The one voice it can learn is yours, and you can delete it in Settings.</p></details>
       <details><summary>I use Claude on the web.</summary><p>That works too. Click Ask in Claude: Audie copies the transcript and opens claude.ai, so you paste and ask.</p></details>
       <details><summary>Can I see the transcript during the call?</summary><p data-win="Yes. While Audie records, its small window has a speech-bubble button. Click it to open a side panel with the live transcript, each speaker in a color.">Yes. Audie&rsquo;s window shows the live transcript as a list, one line per turn, and it can pop out into a small window that stays on top of your call.</p></details>
@@ -270,7 +286,7 @@ a { color:var(--acc); }
 </section>
 
 <nav class="tabs" role="tablist" aria-label="Chapters">
-  <button role="tab" data-c="1">Record</button><button role="tab" data-c="2">Voices</button><button role="tab" data-c="3">Names</button><button role="tab" data-c="4">Claude</button><button role="tab" data-c="5">Private</button><button role="tab" data-c="6">Get Audie</button><button role="tab" data-c="7">Questions</button>
+  <button role="tab" data-c="0">Start</button><button role="tab" data-c="1">Record</button><button role="tab" data-c="2">Voices</button><button role="tab" data-c="3">Names</button><button role="tab" data-c="4">Claude</button><button role="tab" data-c="5">Private</button><button role="tab" data-c="6">Get Audie</button><button role="tab" data-c="7">Questions</button>
 </nav>
 
 <script>
@@ -299,33 +315,45 @@ a { color:var(--acc); }
 })();
 </script>
 <script>
-// Chapters: one at a time. Tabs, one wheel step, a swipe or an arrow key moves one chapter.
+// Chapters: one at a time; each adds a layer to the scene ("st1".."st6" stay on up to the current chapter).
+// Tabs, one push of the wheel or trackpad, a swipe or an arrow key moves one chapter.
 (function(){
- const N=7, NAMES=["record","voices","names","claude","private","download","faq"], ALIAS={start:7,questions:7,get:6};
- const qa=document.getElementById("c7"), tabs=[...document.querySelectorAll(".tabs button")];
- let cur=0;
- function fit(){ // narrow screens: scale the window to fit under the words
-  const W=innerWidth,H=innerHeight; document.documentElement.style.setProperty("--k",Math.min(1,.52*W/760,(H-170)/520).toFixed(3));
-  const small=matchMedia("(max-width:900px), (max-height:560px)").matches; if(!small)return;
-  const w=innerWidth-32, s=Math.min(w/760,(innerHeight*0.42)/520,1);
-  document.documentElement.style.setProperty("--ms",s.toFixed(3));
-  document.documentElement.style.setProperty("--my",(innerHeight*0.5-64-260*s-8)+"px");
+ const N=7, NAMES=["start","record","voices","names","claude","private","download","faq"], ALIAS={questions:7,get:6};
+ const root=document.documentElement, qa=document.getElementById("c7"), tabs=[...document.querySelectorAll(".tabs button")];
+ const scene=document.querySelector(".scene"), btn=document.getElementById("getbtn");
+ let cur=-1;
+ function place(){
+  // The drawing runs from x -190 to 680 and y -110 to 560 inside the scene's 640×540 box.
+  const W=innerWidth,H=innerHeight, small=matchMedia("(max-width:900px), (max-height:560px)").matches;
+  if(!small) root.style.setProperty("--k",Math.min(1,.54*W/870,(H-176)/670).toFixed(3));
+  else {
+   const top=H*.46, k=Math.max(.2,Math.min((W-16)/870,(H-72-top)/670));
+   root.style.setProperty("--k",k.toFixed(3));
+   root.style.setProperty("--tx",(75*k)+"px");
+   root.style.setProperty("--ty",(top-H/2+380*k)+"px");
+  }
+  // Where the download button is, in the scene's own units, so the ears land on it.
+  const sc=scene.getBoundingClientRect(), b=btn.getBoundingClientRect(), s=sc.width/640; if(!b.width||!s)return;
+  const rise=new DOMMatrix(getComputedStyle(btn).transform).m42; // ignore the text's rise
+  root.style.setProperty("--bx",((b.left-sc.left)/s)+"px"); root.style.setProperty("--by",((b.top-rise-sc.top)/s)+"px");
+  root.style.setProperty("--bw",(b.width/s)+"px"); root.style.setProperty("--bh",(b.height/s)+"px");
  }
- function go(c,push){
-  c=Math.max(1,Math.min(N,c)); if(c===cur)return; cur=c;
-  document.body.className="ch"+c+(c>=3?" named":"");
+ function go(c){
+  c=Math.max(0,Math.min(N,c)); if(c===cur)return; cur=c;
+  let cls="ch"+c+" s"+c; for(let i=1;i<=Math.min(c,6);i++)cls+=" st"+i; document.body.className=cls;
   document.querySelectorAll(".copy section").forEach(s=>s.classList.toggle("on",+s.dataset.c===c));
   tabs.forEach(b=>{const on=+b.dataset.c===c;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on)b.scrollIntoView({block:"nearest",inline:"nearest"})});
   if(c===7)qa.scrollTop=0;
-  history.replaceState(null,"","#"+NAMES[c-1]);
+  history.replaceState(null,"","#"+NAMES[c]);
+  requestAnimationFrame(place); setTimeout(place,720);
  }
  tabs.forEach(b=>b.onclick=()=>go(+b.dataset.c));
  document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.go)});
- document.querySelector(".brand").onclick=e=>{e.preventDefault();go(1)};
- // Wheel and trackpad: one push = one chapter. After a move, wait 650 ms and ignore the
- // trackpad's coasting (steps that keep shrinking); a new push (steps growing again) or a pause starts the next move.
+ document.querySelector(".brand").onclick=e=>{e.preventDefault();go(0)};
+ // Wheel and trackpad: one push = one chapter. After a move, wait 650 ms and ignore the trackpad's
+ // coasting (steps that keep shrinking); a new push (steps growing again) or a pause starts the next move.
  // Slow scrolls send tiny steps, so they add up until they're worth one chapter.
- let acc=0, lockUntil2=0, last=0; const hist=[];
+ let acc=0, lock=0, last=0; const hist=[];
  const avg=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length);
  addEventListener("wheel",e=>{
   if(cur===7&&(qa.scrollTop>0||e.deltaY>0))return; // the questions page scrolls on its own
@@ -333,26 +361,30 @@ a { color:var(--acc); }
   if(now-last>160)hist.length=0; last=now;
   hist.push(Math.abs(dy)); if(hist.length>10)hist.shift();
   const coasting=hist.length>=10&&avg(hist.slice(5))<avg(hist.slice(0,5))*0.9;
-  if(now<lockUntil2||coasting){acc=0;return}
+  if(now<lock||coasting){acc=0;return}
   acc+=dy; if(Math.abs(acc)<25)return;
-  const d=acc>0?1:-1; acc=0; lockUntil2=now+650; go(cur+d);
+  const d=acc>0?1:-1; acc=0; lock=now+650; go(cur+d);
  },{passive:true});
  addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest("input,summary,textarea"))return;
-  const fwd=["ArrowDown","PageDown"," "].includes(e.key)||(e.key==="ArrowRight"&&!e.target.closest(".tabs"));
-  const back=["ArrowUp","PageUp"].includes(e.key)||(e.key==="ArrowLeft"&&!e.target.closest(".tabs"));
+  const inTabs=e.target.closest&&e.target.closest(".tabs");
+  const fwd=["ArrowDown","PageDown"," "].includes(e.key)||(e.key==="ArrowRight"&&!inTabs);
+  const back=["ArrowUp","PageUp"].includes(e.key)||(e.key==="ArrowLeft"&&!inTabs);
   if(cur===7&&!(back&&qa.scrollTop===0))return;
-  if(e.target.closest(".tabs")&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){go(cur+(e.key==="ArrowRight"?1:-1));tabs[cur-1].focus();e.preventDefault();return}
+  if(inTabs&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){go(cur+(e.key==="ArrowRight"?1:-1));tabs[cur].focus();e.preventDefault();return}
   if(fwd){go(cur+1);e.preventDefault()} else if(back){go(cur-1);e.preventDefault()}
  });
  let ty=null;
  addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});
  addEventListener("touchend",e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;ty=null;
   if(Math.abs(d)<50)return; if(cur===7&&(qa.scrollTop>0||d>0))return; go(cur+(d>0?1:-1))},{passive:true});
- document.getElementById("turn").oninput=e=>document.documentElement.style.setProperty("--turn",e.target.value+"deg");
- addEventListener("resize",fit); fit();
- const fromHash=()=>{const h=location.hash.slice(1),i=NAMES.indexOf(h);go(i>=0?i+1:(ALIAS[h]||+h||1))};
- addEventListener("hashchange",fromHash); fromHash();
+ // The ding is a picture until clicked; browsers only allow sound after a click.
+ document.getElementById("ding").onclick=()=>{const a=new (window.AudioContext||window.webkitAudioContext)(),t=a.currentTime;
+  [[880,0],[1320,.12]].forEach(([f,d])=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.type="sine";
+   g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.18,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+.7)})};
+ addEventListener("resize",place);
+ const fromHash=()=>{const h=location.hash.slice(1),i=NAMES.indexOf(h);go(i>=0?i:(ALIAS[h]??(h&&!isNaN(+h)?+h:0)))};
+ addEventListener("hashchange",fromHash); fromHash(); place();
 })();
 </script>
 
