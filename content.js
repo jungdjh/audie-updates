@@ -37,7 +37,7 @@ window.CONTENT = {
 
   get: {
     headline: "Get Audie for free.",
-    mac:  { label: "Mac", title: "Audie for Mac", body: "Apple silicon (M1 or later), macOS 14.2 or later, about 2 GB free.", button: "Download for Mac", note: "Version 0.5.65, 6.2 MB." },
+    mac:  { label: "Mac", title: "Audie for Mac", body: "Apple silicon (M1 or later), macOS 14.2 or later, about 2 GB free.", button: "Download for Mac", note: "Version 0.5.66, 6.2 MB." },
     win:  { label: "Windows", title: "Audie for Windows", body: "Windows 10 or 11, 64-bit, with about 2 GB free. Early beta.", button: "Download for Windows", note: "Beta." }
   },
 
