@@ -300,7 +300,11 @@ document.getElementById('foot').innerHTML = `<span>© 2026 Audie</span>` + C.foo
 // fade-up on scroll (?still shows everything at once, for review shots)
 if (/still/.test(location.search)) document.documentElement.classList.add('still');
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.up').forEach((el,i) => { el.style.transitionDelay = (el.closest('.hero') ? i*90 : 0) + 'ms'; io.observe(el); });
+document.querySelectorAll('.up').forEach((el,i) => {
+  // the hero's headline and button fade in at once, wherever they sit; everything else fades in as it scrolls into view
+  if (el.closest('.hero')){ el.style.transitionDelay = i*90 + 'ms'; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in'))); }
+  else io.observe(el);
+});
 
 // orange light trail: one thin line that weaves between the sections and draws in as you scroll
 const svg = document.getElementById('trail'), line = document.getElementById('trailLine'), glow = document.getElementById('trailGlow');
