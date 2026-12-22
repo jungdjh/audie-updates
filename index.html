@@ -5,9 +5,9 @@
 <script>if(location.hostname==="jungdjh.github.io")location.replace("https://heyaudie.me"+location.pathname.replace(/^\/audie-updates/,"")+location.search+location.hash)</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audie: Give Your Claude Ears</title>
+<title>Audie: Take Claude to every meeting</title>
 <meta name="description" content="Take Claude to every meeting. For Mac and Windows.">
-<meta property="og:title" content="Audie: give your Claude ears">
+<meta property="og:title" content="Audie: Take Claude to every meeting">
 <meta property="og:description" content="Take Claude to every meeting. For Mac and Windows.">
 <meta property="og:image" content="https://heyaudie.me/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 <style>
 :root{
-  --ink:#1D1D1F; --gray:#86868B; --gray2:#6E6E73; --soft:#F5F5F7; --white:#fff;
+  --ink:#1D1D1F; --gray:#6E6E73; --gray2:#6E6E73; --soft:#F5F5F7; --white:#fff;
   --acc:#E8792B; --btn:#BF5516;
   --ease:cubic-bezier(0.22,1,0.36,1);
   --max:1120px;
@@ -35,7 +35,8 @@ img,video{display:block;max-width:100%;height:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:980px;background:var(--btn);color:#fff;font-weight:600;transition:background .2s,transform .2s var(--ease)}
 .btn:hover{background:#A84A12}
 .btn:active{transform:scale(.97)}
-.btn-s{font-size:13px;padding:6px 14px}
+.btn-s{font-size:13px;padding:6px 14px;position:relative}
+.btn-s::after{content:"";position:absolute;inset:-8px -6px}   /* 44 px tap area, same look */
 .btn-l{font-size:19px;padding:16px 32px}
 .btn-m{font-size:15px;padding:10px 20px}
 
@@ -55,6 +56,7 @@ img,video{display:block;max-width:100%;height:auto}
 .hero h1{font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin-bottom:24px}
 .hero h1 span{display:block}
 .pause{position:absolute;z-index:3;bottom:20px;right:20px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:grid;place-items:center}
+.pause::after{content:"";position:absolute;inset:-4px}   /* 44 px tap area */
 .pause[hidden]{display:none}
 .pause svg{width:12px;height:12px}
 .pause.light{background:rgba(0,0,0,.08);color:var(--ink)}
@@ -80,6 +82,8 @@ section{position:relative;z-index:1}
 .box .big{font-size:clamp(48px,4.6vw,66px);line-height:.98;letter-spacing:-.045em;font-weight:700;color:var(--ink)}
 .box .big em{font-style:normal;color:var(--acc)}
 .pill{align-self:flex-start;margin-top:28px;display:inline-flex;align-items:center;gap:10px;background:#1c1c1e;color:#d0d0d4;font-size:14px;font-weight:500;padding:10px 16px;border-radius:12px}
+.box .shot.mid{margin:40px 52px 52px;justify-content:center;align-items:center}
+.box .shot.mid img{width:100%;max-width:440px;border-radius:18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
 .bar-shot{margin-top:28px;width:100%;border-radius:10px;box-shadow:0 20px 40px -18px rgba(0,0,0,.4)}
 .pill i{width:9px;height:9px;border-radius:50%;background:#ff453a;box-shadow:0 0 0 4px rgba(255,69,58,.2)}
 
@@ -94,7 +98,8 @@ section{position:relative;z-index:1}
 .cap{color:var(--gray2);text-align:center;font-size:15px;margin-top:18px}
 
 .get{background:var(--soft);padding:120px 0 130px}
-.get .h2{text-align:left;font-size:clamp(34px,4.4vw,56px);margin-bottom:48px}
+.get .h2{text-align:left;font-size:clamp(34px,4.4vw,56px);margin-bottom:12px}
+.get .indie{font-size:17px;color:var(--gray2);margin-bottom:40px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .card{background:#fff;border-radius:24px;padding:36px 40px 40px;display:flex;flex-direction:column;min-height:300px}
 .card .lab{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:14px}
@@ -115,17 +120,21 @@ details .a{font-size:19px;line-height:1.5;color:#424245;padding:0 48px 28px 0;ma
 footer{padding:40px 0 60px;font-size:13px;color:var(--gray2)}
 footer .fine{flex-basis:100%;margin-top:6px}
 footer .wrap{display:flex;gap:22px;flex-wrap:wrap}
+footer a{display:inline-flex;align-items:center;min-height:44px}
 footer a:hover{color:var(--ink)}
+footer .wrap{align-items:center}
 
 /* the orange light trail */
 #trail{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible}
 #trail path{fill:none;stroke:url(#tg);stroke-width:2;stroke-linecap:round}
 #trail .glow{stroke-width:9;opacity:.28;filter:blur(5px)}
+@media (max-width:760px){#trail{display:none}}   /* phones: no room beside the text */
 
 /* motion */
 .up{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .up.in{opacity:1;transform:none}
 html.still .up{opacity:1;transform:none;transition:none}
+.hero .up{opacity:1;transform:none;transition:none}   /* the headline and button never wait on an animation */
 @media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* wide screens: the video is pinned to the top, so faces end about a third of the window's width down.
@@ -166,7 +175,9 @@ html.still .up{opacity:1;transform:none;transition:none}
   .box p{font-size:19px;padding:32px 28px 0}
   .box .shot,.box.wide .shot{margin:32px 0 0 28px;justify-content:flex-start}
   .box .type{padding:32px 28px 32px}
-  .box.wide .shot img{width:150%;max-width:none;border-radius:12px 0 0 0}
+  .box.wide .shot{margin:28px 0 0;justify-content:center}
+  .box.wide .shot img{width:100%;max-width:none;border-radius:0}
+  .box .shot.mid{margin:28px 28px 28px}
   .summary{padding:80px 0}
   .demo{padding:20px 0 90px}
   .player{border-radius:18px}
@@ -222,6 +233,7 @@ html.still .up{opacity:1;transform:none;transition:none}
 
 <section class="get" id="get"><div class="wrap">
   <h2 class="h2 up" data-c="get.headline"></h2>
+  <p class="indie up" data-c="get.indie"></p>
   <div class="cards" id="cards"></div>
 </div></section>
 
@@ -270,7 +282,10 @@ if (H.video && !calm){
 document.getElementById('valuesH').innerHTML = C.values.headline.map(l => `<span>${esc(l)}</span>`).join(' ');
 for (const [id, k] of [['bWide','wide'],['bLeft','left'],['bRight','right']]){
   const b = C.values[k];
-  const art = b.img ? `<div class="shot"><img src="${b.img}" alt="${esc(b.alt||'')}" width="${b.w}" height="${b.h}" loading="lazy"></div>`
+  // the wide transcript gets a two-line crop on phones, so the words stay readable and no line is cut off
+  const pic = b.phone ? `<picture><source media="(max-width:760px)" srcset="${b.phone.img}" width="${b.phone.w}" height="${b.phone.h}"><img src="${b.img}" alt="${esc(b.alt||'')}" width="${b.w}" height="${b.h}" loading="lazy"></picture>`
+                      : `<img src="${b.img}" alt="${esc(b.alt||'')}" width="${b.w}" height="${b.h}" loading="lazy">`;
+  const art = b.img ? `<div class="shot${k==='right'?' mid':''}">${pic}</div>`
     : `<div class="type"><div class="big">${esc(b.big[0])}<br><em>${esc(b.big[1])}</em></div><img class="bar-shot" src="${b.bar}" alt="${esc(b.barAlt)}" width="1375" height="155" loading="lazy"></div>`;
   document.getElementById(id).innerHTML = `<p><b>${esc(b.bold)}</b> ${esc(b.rest)}</p>${art}`;
 }
@@ -323,8 +338,8 @@ function layoutTrail(){
   const y = sel => { const el = host.querySelector(sel); return el ? el.offsetTop : 0; };
   const demoY = y('.demo'), phone = matchMedia('(max-width:760px)').matches;
   // runs down the left gutter, crosses in the open space above the demo, then down the right gutter
-  const pts = phone ? [[L + 8, 0], [L, H]]   // a little slant: a perfectly straight line has no width, and its gradient won't paint
-                    : [[W*0.5, 0], [L, 260], [L, demoY - 170], [R, demoY - 10], [R, H]];
+  // starts in the left gutter, so it never crosses the headline (hidden on phones, in the CSS)
+  const pts = [[L + 8, 0], [L, demoY - 170], [R, demoY - 10], [R, H]];
   let d = `M${pts[0][0]},${pts[0][1]}`;
   for (let i = 1; i < pts.length; i++){
     const [x0,y0] = pts[i-1], [x1,y1] = pts[i], my = (y0 + y1) / 2;

@@ -17,14 +17,14 @@
   <header><a class="top" href="./"><img src="icon.png" alt="" width="26" height="26">Audie</a></header>
   <main>
   <h1>Privacy and terms</h1>
-  <p class="note">Last updated December 12, 2026</p>
-  <p>Audie is a meeting recorder for Mac, with a Windows test build, made by an independent developer ("I", "me"). This page says what Audie does with your data and the terms for using it.</p>
+  <p class="note">Last updated December 22, 2026</p>
+  <p>Audie is a meeting recorder for Mac and Windows (Windows is in early beta), made by an independent developer ("I", "me"). This page says what Audie does with your data and the terms for using it.</p>
 
   <h2>The short version</h2>
   <ul>
-    <li><strong>Your audio and transcripts stay on your Mac.</strong> Audie has no account, no server and no cloud storage. I never receive your recordings or transcripts.</li>
+    <li><strong>Your audio and transcripts stay on your computer.</strong> Audie has no account, no server and no cloud storage. I never receive your recordings or transcripts.</li>
     <li><strong>Text goes to Anthropic only when Claude reads it.</strong> If you ask Claude about a meeting, that transcript text becomes part of your Claude conversation, under your agreement with Anthropic. Audie itself sends nothing to Anthropic.</li>
-    <li><strong>I collect nothing about how you use Audie.</strong> No analytics and no tracking. Crash reports stay on your Mac unless you choose to send one. Feedback reaches me only when you type it and click Send.</li>
+    <li><strong>I collect nothing about how you use Audie.</strong> No analytics and no tracking. Crash reports stay on your computer unless you choose to send one. Feedback reaches me only when you type it and click Send.</li>
   </ul>
 
   <h2>What Audie stores on your Mac</h2>
@@ -54,7 +54,7 @@
   </ul>
 
   <h2>Download counts, crash reports and feedback</h2>
-  <p><strong>Download counts.</strong> GitHub hosts Audie's downloads and counts how many times each file is downloaded. I look at those totals to estimate how many Macs run each version. The totals are plain numbers. They contain nothing about you or your Mac.</p>
+  <p><strong>Download counts.</strong> GitHub hosts Audie's downloads and counts how many times each file is downloaded. I look at those totals to estimate how many computers run each version. The totals are plain numbers. They contain nothing about you or your computer.</p>
   <p><strong>Crash reports, only if you turn them on.</strong> If Audie crashes, macOS gives Audie a short report after it next opens. Audie saves it on your Mac, in its own folder. Audie does not send it. If you turn on Settings › About › Crash reports, Audie asks whether you want to send the report. If you say yes, Audie copies the report and opens the feedback page. You can read it first, and you paste it and send it yourself.</p>
   <p>A report holds the time of the crash, Audie's version, your macOS version, the type of processor in your Mac, the kind of crash, a short reason from macOS, and where in Audie's code it happened. Audie removes file and folder names from it. It never includes your recordings, transcripts or meeting names.</p>
   <p><strong>If you send feedback or email me.</strong> I get what you write or attach, and your email address if you give it. I use it only to reply and to fix Audie. I don't share it or add you to any list. Ask me to delete it and I will.</p>
@@ -75,7 +75,7 @@
 
   <h2>Terms of use</h2>
   <ul>
-    <li><strong>Testing software.</strong> Audie is free and in testing. It's provided as is, without warranties, and may have bugs or lose data. Keep copies of anything important.</li>
+    <li><strong>Testing software.</strong> Audie is in testing. It's provided as is, without warranties, and may have bugs or lose data. Keep copies of anything important.</li>
     <li><strong>Recording laws and consent are your responsibility.</strong> Many places, including California, require everyone's consent before a conversation is recorded, and your workplace may have its own rules. Audie reminds you each time you record unless you turn the reminder off. You agree to follow the laws and policies that apply to you.</li>
     <li><strong>Accuracy.</strong> Transcripts and translations are made by AI and can be wrong, especially for names and overlapping speech. Check before relying on them for anything important.</li>
     <li><strong>Your content is yours.</strong> I claim no rights to your recordings or transcripts and don't receive them.</li>
@@ -85,8 +85,8 @@
     <li><strong>Changes.</strong> If Audie starts sending anything new, I'll update this page and say so in the release notes before it ships.</li>
   </ul>
 
-  <h2>Audie for Windows (test build)</h2>
-  <p>The Windows test build follows the same rules. Your audio and transcripts stay on your PC, in <code>%LOCALAPPDATA%\Audie Data</code>. It has no account and sends nothing to me.</p>
+  <h2>Audie for Windows (early beta)</h2>
+  <p>Audie for Windows follows the same rules. Your audio and transcripts stay on your PC, in <code>%LOCALAPPDATA%\Audie Data</code>. It has no account and sends nothing to me.</p>
   <ul>
     <li>It uses the internet only to download the speech model once, from GitHub, or from Hugging Face if that fails. Whichever one serves the file sees your IP address. It also checks GitHub for updates and installs them the same way the Mac app does; GitHub sees your IP address and Audie&rsquo;s version.</li>
     <li>It deletes recorded audio after 30 days by default, like the Mac, and keeps transcripts.</li>
