@@ -42,7 +42,7 @@ img,video{display:block;max-width:100%;height:auto}
 /* hero */
 .hero{position:relative;height:calc(100svh - 52px);min-height:560px;max-height:1000px;overflow:hidden;background:#0c0b0a;color:#fff}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero video,.hero .poster{object-position:100% 50%}
+.hero video,.hero .poster{object-position:100% 0%}   /* wide screens: pinned top right, so a short window trims the bottom, never the Audie panel */
 .hero .eyebrow{display:none}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 75% at 0% 100%,rgba(0,0,0,.62),rgba(0,0,0,.28) 45%,rgba(0,0,0,0) 70%),
@@ -128,28 +128,35 @@ footer a:hover{color:var(--ink)}
 html.still .up{opacity:1;transform:none;transition:none}
 @media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-/* short wide screens (laptops): smaller headline so it stays below the faces */
-@media (min-aspect-ratio:1/1) and (max-height:800px){.hero h1{font-size:clamp(36px,4.2vw,56px);margin-bottom:20px}.hero-in{padding-bottom:36px}}
-/* tall screens (phones, tablets held upright): the phone loop, whole frame, never taller than the screen.
-   Any spare width is filled with a soft blurred copy of the still. */
-.hero .bg{display:none}
+/* wide screens: the video is pinned to the top, so faces end about a third of the window's width down.
+   The headline takes whatever room is left under them (30 px clear), 28 to 72 px. */
+@media (min-aspect-ratio:1/1){
+  .hero h1{font-size:clamp(28px,min(5vw,calc((100svh - 32.6vw - 186px) / 2.04)),72px);margin-bottom:16px}
+  .hero-in{padding-bottom:28px}
+}
+/* tall screens (phones, tablets held upright): the phone loop, full width.
+   Tablets: the video fills the hero and the text sits on it, below the Audie panel. */
+.hero h1 span.nw{display:inline;white-space:nowrap}
 @media (max-aspect-ratio:1/1){
-  .hero{height:min(177.78vw,calc(100svh - 52px));min-height:0;max-height:none}
-  .hero video,.hero .poster{object-fit:contain;object-position:50% 50%}
-  .hero .bg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.15)}
-  .hero-in{padding-bottom:24px}
-  .hero h1{font-size:clamp(30px,8vw,56px);margin-bottom:16px}
+  .hero{height:calc(100svh - 52px);min-height:0;max-height:none}
+  .hero video,.hero .poster{object-fit:cover;object-position:50% 55%}
+  .hero-in{padding-bottom:28px}
+  .hero h1{font-size:clamp(30px,5vw,52px);margin-bottom:16px}
   .free{font-size:15px}
 }
-/* phones held upright: too narrow for the text to sit on the video without covering the Audie panel,
-   so the headline sits right under the video on the same dark ground */
+/* phones held upright: the text can't sit on the video without covering the Audie panel,
+   so the headline sits right under the video, which fades into the same dark ground.
+   The video gives up just enough height that the button and "Free" line show without scrolling. */
 @media (max-aspect-ratio:1/1) and (max-width:600px){
-  .hero{height:auto}
-  .hero .bg{display:none}
-  .hero video,.hero .poster{position:relative;inset:auto;height:min(177.78vw,max(calc(100svh - 242px),125vw));object-fit:cover;object-position:50% 30%}
-  .hero::after{bottom:auto;height:min(177.78vw,max(calc(100svh - 242px),125vw));background:linear-gradient(to top,#0c0b0a,rgba(12,11,10,0) 22%)}
-  .hero-in{position:relative;padding:4px 24px 32px}
-  .pause{bottom:auto;top:calc(min(177.78vw,max(100svh - 242px,125vw)) - 52px)}
+  .hero{height:auto;--vh:min(177.78vw,max(calc(100svh - 52px - 160px),108vw))}
+  .hero video,.hero .poster{position:relative;inset:auto;height:var(--vh);object-fit:cover;object-position:50% 25%}
+  .hero::after{bottom:auto;height:calc(var(--vh) + 2px);background:linear-gradient(to top,#0c0b0a 0,#0c0b0a 3px,rgba(12,11,10,0) 24%)}
+  .hero-in{position:relative;margin-top:-2px;padding:2px 24px 22px}
+  .hero h1{font-size:clamp(28px,8.2vw,40px);margin-bottom:14px}
+  .hero-row{gap:14px;flex-wrap:nowrap}
+  .hero .btn-l{font-size:16px;padding:12px 22px;flex:none}
+  .free{font-size:14px}
+  .pause{bottom:auto;top:14px;right:14px}
 }
 /* phones */
 @media (max-width:760px){
@@ -180,7 +187,6 @@ html.still .up{opacity:1;transform:none;transition:none}
 
 <main id="top">
 <section class="hero" aria-label="Audie">
-  <img class="bg" id="heroBg" alt="" aria-hidden="true">
   <img class="poster" id="heroPoster" alt="A meeting in a bright office. Audie's panel shows the live transcript with names.">
   <button class="pause" id="heroPause" aria-label="Pause video" hidden></button>
   <div class="hero-in">
@@ -234,11 +240,12 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 document.querySelectorAll('[data-c]').forEach(el => el.textContent = get(el.dataset.c));
 
 // hero
-document.getElementById('heroH').innerHTML = C.hero.headline.map(l => `<span>${esc(l)}</span>`).join(' ');
+// keep the last two words together, so "Claude." never sits alone on a line
+const keep2 = l => { const w = esc(l).split(' '); return w.length > 2 ? w.slice(0,-2).join(' ') + ' <span class="nw">' + w.slice(-2).join(' ') + '</span>' : esc(l); };
+document.getElementById('heroH').innerHTML = C.hero.headline.map(l => `<span>${keep2(l)}</span>`).join(' ');
 const tall = matchMedia('(max-aspect-ratio: 1/1)').matches;
 const H = tall ? C.hero.phone : C.hero.desktop;
 document.getElementById('heroPoster').src = H.still;
-if (tall) document.getElementById('heroBg').src = H.still;
 const PAUSE = '<svg viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>';
 const PLAY  = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
