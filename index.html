@@ -129,7 +129,7 @@ html.still .up{opacity:1;transform:none;transition:none}
   .hero-row{gap:14px;flex-wrap:nowrap}
   .hero .btn-l{font-size:16px;padding:12px 22px;flex:none}
   .free{font-size:14px}
-  .pause{bottom:auto;top:14px;right:14px}
+  .hero .pause{bottom:auto;top:14px;right:14px}
 }
 /* phones */
 @media (max-width:760px){
@@ -404,8 +404,8 @@ const play={
 };
 if(!quiet){
   const ids=Object.keys(play);ids.forEach(i=>prep[i]());
-  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);play[e.target.id]()}}),{threshold:.45});
-  ids.forEach(i=>seen.observe($('#'+i)));
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);play[e.target.dataset.play]()}}),{threshold:.6});
+  ids.forEach(i=>{const t=$('#'+i+' .panel')||$('#'+i);t.dataset.play=i;seen.observe(t)});
 }
 
 // download: show the computer this page is open on, with a link to the other one. Phones: say to open it on a computer.

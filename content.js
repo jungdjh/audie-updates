@@ -10,7 +10,7 @@ window.CONTENT = {
     eyebrow: "Audie",
     headline: ["Be present.", "Leave the rest to Claude."],
     button: "Download",
-    free: "Free for Mac and Windows",
+    free: "A free meeting recorder for Mac and Windows",
     // wide screens get the desktop loop, tall screens (phones, tablets held upright) the phone loop
     desktop: { video: "media/audie-hero-desktop-v5.mp4", still: "img/audie-hero-desktop-still-v5.jpg" },
     phone:   { video: "media/audie-hero-phone-v5.mp4",   still: "img/audie-hero-phone-still-v5.jpg" }
@@ -34,7 +34,7 @@ window.CONTENT = {
     headline: "Questions",
     items: [
       { q: "Where do recordings go?",
-        a: "They stay on your computer. Audio and transcripts never go to an Audie server. There isn't one. Claude reads a transcript only when you ask." },
+        a: "Audio and transcripts stay on your computer. Audie has no server. When you ask Claude about a meeting, that transcript's text goes to Anthropic as part of your Claude chat." },
       { q: "Do I need Claude?",
         a: "Audie records and transcribes on its own. Claude is how you ask about a meeting and get the summary. The Claude app and Claude Code read your meetings directly. With Claude on the web, Audie copies the transcript and you paste it in." },
       { q: "What does it cost?",
