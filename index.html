@@ -165,7 +165,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nm{color:var(--c);font-weight:600;font-size:15px;line-height:1.3}.tx{font-size:19px;line-height:1.35;font-weight:500}
 .rec{margin:14px;background:var(--panelbar);border-radius:16px;padding:12px 14px 12px 18px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 .dot{width:11px;height:11px;border-radius:50%;background:#d1403f;box-shadow:0 0 0 5px #d1403f3d;flex:none;margin:0 3px 0 2px}
-.rec svg{height:34px;width:212px;flex:0 1 auto;min-width:0}
+.rec svg{height:26px;width:170px;flex:0 1 170px;min-width:0}
 #clock{flex:none}.stop{margin-left:auto;flex:none;background:#d8454a;color:#fff;border-radius:99px;padding:6px 15px;font-size:14px;display:flex;gap:7px;align-items:center}.stop i{flex:none;width:9px;height:9px;border-radius:2px;background:#fff}
 .who{padding:22px 26px 14px;font-weight:600;font-size:18px;border-bottom:1px solid #ffffff17}.who span{color:#a5a5aa;font-weight:500;margin-left:6px}
 .ppl{padding:10px 26px 20px;display:grid;flex:1;align-content:space-evenly}
@@ -208,7 +208,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .alt{margin-top:22px;min-height:44px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#0003}
 @media (prefers-reduced-motion:reduce){.r,.w,.pp i,.pp .n span,.roll span,.dec path{transition:none!important}.think i{animation:none!important}}
 @media(max-width:760px){.values{padding:72px 0 24px}.grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:44px}.box{padding:30px 22px;gap:26px;border-radius:24px}.box.wide,.after .box.wide{grid-template-columns:minmax(0,1fr);gap:26px;padding:30px 22px}.box.wide p{font-size:22px}.after .box.wide p{order:-1}
-.lines{padding:22px 18px 4px}.tx{font-size:17px}.line{gap:0 12px}.rec{margin:12px}.rec svg{height:24px;width:78px;flex:none}.stop{font-size:0;padding:9px;gap:0}.stop i{width:11px;height:11px}.any{padding:96px 0}.after{padding-bottom:84px}.get{padding:84px 0 90px}.card{padding:38px 22px 32px}.card h3{font-size:28px}.q{font-size:16px}.ans,.dec{font-size:18px}}
+.lines{padding:22px 18px 4px}.tx{font-size:17px}.line{gap:0 12px}.rec{margin:12px}.any{padding:96px 0}.after{padding-bottom:84px}.get{padding:84px 0 90px}.card{padding:38px 22px 32px}.card h3{font-size:28px}.q{font-size:16px}.ans,.dec{font-size:18px}}
+@media(max-width:480px){.lines+.rec,.rec{gap:9px;padding:11px 10px 11px 12px;margin:10px}.rec .stop{font-size:0;padding:9px;gap:0}.rec .stop i{width:11px;height:11px}}
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <div class="line" style="--c:var(--leo)"><span class="av r">L</span><span class="nm r">Leo</span><span class="tx">Yes. We launch on the 12th.</span></div>
           <div class="line" style="--c:var(--priya)"><span class="av r">P</span><span class="nm r">Priya</span><span class="tx">Help articles by the 9th, then.</span></div>
         </div>
-        <div class="rec" aria-hidden="true"><i class="dot"></i><span id="clock">00:00:12</span><svg id="wave" viewBox="0 0 212 34" preserveAspectRatio="xMinYMid slice"></svg><span class="stop"><i></i>Stop</span></div>
+        <div class="rec" aria-hidden="true"><i class="dot"></i><span id="clock">00:00:12</span><svg id="wave" viewBox="0 0 236 36" preserveAspectRatio="xMinYMid meet"></svg><span class="stop"><i></i>Stop</span></div>
       </div>
     </div>
     <div class="box" id="names">
@@ -362,19 +363,19 @@ const wait=ms=>new Promise(ok=>setTimeout(ok,ms));
 const split=el=>{if(!el.dataset.t){el.dataset.t=el.textContent;el.innerHTML=el.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}return $$('.w',el)};
 const off=(...e)=>e.flat().forEach(x=>x.classList.add('off')),on=(...e)=>e.flat().forEach(x=>x.classList.remove('off'));
 
-// Audie's wave, drawn like the app's BrandWave: bar heights measured from a recording of the app (10 a second, 15 bars, base 36).
+// Audie's wave, drawn like the app's BrandWave: bar heights measured from a recording of the app (10 a second, 17 bars, base 36).
 // Always Audie orange (the app's dark accent), never the speaker's color. Silent bars rest in the app's faint gray.
-const TALK="00000000000000000000000000000000000000000000000000000000000g000000000000xth0000000000gsysg00000000wsgswsg000000kuxqgswsg0000wokuwqgswsg0knwwojuwqgquqfwlmuwojuwofosoewlmwwojtwoeosoevlmwwnhssmcmqsgwkmvvmgqsmcmwsgwkkttkgoqkgswqgsjjrqkftwoeswsgsiiqqijsvogswsgqhiowoiswqgswsgogmuumjuwqgswsgukkswojswqgsxsgskmwwoiuwqgsxthwklvwoiuwqgswsgukmwwoiuyrgswqgwkmwwokuwpfptoeuklwwojsvoeosodukmwwoistncnqmewlmwwmhqsmcmpogwklutkgoqkcowsgukksskgopmgswsgsijqqieqwqgsxsgriiookiuwrgswrgogiuwokuwpfqtoeqklvwoisuoeosqgukmwwnissmcpwtgulmwvmhqsmesxsgwkktskgouqgswugukksskgrwsgsytgukksskgrwsgsytgsijqsokuwsgswsgqikwwojvxqgsxsgskmwwokuwqgsxsgwkmwwojuxrgsxsgvmmwwokuwqgswsgwkmwwoktwrgswqgwkmwwokuwofptoewkmwwoisuoeosocukmwwnissmcmqmcwkmuvmgqsmcmokcwklttkgoqkckokctkksskgookcjmiasijqqiemoiaikg8qhioohdkkg9gif8oggnmgcikg8egd8oggllfchid8cfc8kdejicafgc8cca8kcciicaeec8ac88kccggc8dea89a88iccgga8cc888888gaaed98aa88889egaacc8899888boge88cc888888owsgc88a9888bmgswsgb888888qwqgrwqg8888akjuwqgqusg888rwojsvoeswsg88jvwoisuogswsgukmuumgtwqgrvqhvkkssojswofqxsgsjlwwnistrgswqgukluvmhuwqgqtoeukkssojtwoeosogukkswoisuoeossgsjmwwmissmcswsgwkluulgpsqgswsgukksskgtwqgqvqgsjkrqojuwofpusgsijqwojswoeoysg000000000000000000000000000000vkkssojuwogtxsgsimwwoivysgsxsgslmwwmkvyqgswsgwkluwokuwqgrvqiuknwwoiuwpfqyugwmnwwojsvogtysgwkmwwoisysgswrgwkmvwmhwyrgrwqgulmuumkwxqgquqevkksxokuwoeosoesmnwwoistndnqmc",END="wkmuuoistndnqmcukkuumgqsmclokctkluukgprkckokcukksskgopkckmiasjjqqjemoiaikg9sjjqqjemoiaikg9qggoogckkg8ghe8oggmmgcikf8egc8nfgkkecghd8cec8leekjdaggc8cca8kccihc8eeb8ab88jccggc8cda88a88jccggc8cda88a88000000000000000c88aa8888888000c88a88888880000a88888888000000888888800000000888880000000000888000000000000800000000000000000000000000000000000000000000000000000000000000000000000000";
+const TALK="0000000000000000000000000000000000000000000000000qy0000000000000uiry00000000000szuiqw000000000sguysiqy0000000uysgsyuiqw00000okwyqgsyugow000wyokuysgswsgot0mowwokuysgswqgmswmmwwokuwqgquoekqwkmwwokswoeosoeqwwmmwwoisuoeoqsgouwmmwvmiqsmcswsgqywkltskgoqqgswsiqwukksskguwqgsysgqysiiqqoksuqgswsiqwqiiwwoiuyqgsysgqwolmuuokuwqgswugqyukkwwokuysgswuiqwsmmwwokuwsgsyuiqwwmmwwokuwsgsysgouumowwokuysgswsgmswmmwwokwyqgquqgmqvmmwyokuwofosoekswmowwoisuoeoqmgowwmmwwmiqsmcmsshqywkmutmgoqkeswsiqwukksskgosqgsyuiowsikrqiguwqgswsgouriiosokuysgswqgmsqgkvwokwwqgquoeoyskmwwokuwoeosqirxwkmwwoisuoeqyuiqywmmvumiqsogsysisxwkksskgsysgszuiqywkksskgsysgszuiqyukkssmkwysguysiqysikuwokuzsgsyuiqwqkmwwokwysgtyuiqywmmwyokuysgsxuiqwwmowwokwysgsysgowwmmwwokvwsgswsgouwmmwwokwysgswqgmswmmwwokuwqgquoekqwmmwxoktwoeosoekowmnwwoisuoeoqmcimwmmuumiqsmcmokcgkwkkutkgoqkcknkcgkukksskgookcjmiaeisijqqiemoiaikgaegqiiooiekkgagig8ceoggmmgcikg8ege8acogglkgcgie8cec8acmeekkeaggc8cca88akeeiicaegc8cca888kcciicaeec8ac8888iccggc8cca88a888sgcceea8cc8888agqygaacc88aa88assiqwe88cc8888aesysgouc88a888asqgswsgowa88888guyrgswqgqw888csokuwqgqwtgow88kwwoksvogswsgouslnwwoiswsgswsgqywmmuumkvwqgruuiqwukkswoktwogsysgoutkmwwojsusgswsgoswmmuwoiwyqgquqgmwvkmuuokuwogosohqwukkwwoisuoeowsiqwsmmwwmiqsmgsysgouwkmuumgqwsgswsgoyukksskkuwqgquqiqwskkqwokuwogqyuiqwskkqwokuwogqyuiqw00000000000000000wkmuumkwyqguyuiqyukksyokuwsguysiqwskowwoiwysgsysgouwmmwwokwyqgswsgszwkmwyokuyqgrvuiqwumowwokuwqguzuiqwwmmwwoksusgsysgouwkmwwoiwzsgswsgnswkmwwoiwzsgswsgnswmmuuqkwyqgquqemqukkyyokuwofosoekosmowwoisuoeosmcko",END="wmmuuoisuoeoqmckovkkwwmiqsmcmokcimukmuumgoqkckokcgkukksskgookckmiagiskksrkgnojcikiaeisiiqqielmiagkg8cgqgioogckkgagie8ceoggmmgcike8egc8acmggkkecgie8cec88akeekieaggc8cca888kccigcaeea8aa8888kccigcaeea8aa8888kccigcaeea8aa8888faacc888888888000d88ca888888800000c88a8888880000000a88888880000000008888880000000000088880000000000000880000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008";
 const wave=$('#wave');let t0=0,t1=0,raf=0;
-const at=(D,sec)=>{const n=D.length/15,p=Math.min(n-1,Math.max(0,sec*10)),k=Math.floor(p),f=p-k,g=(r,i)=>parseInt(D[Math.min(n-1,r)*15+i],36);return Array.from({length:15},(_,i)=>g(k,i)*(1-f)+g(k+1,i)*f)};
-const bars=H=>H.map((v,i)=>{const h=Math.max(8,v),x=2+i*14,w=8,l=(i%2?-.8:.8),c=Math.min(2.8,h/3),T=17-h/2,B=17+h/2;
+const at=(D,sec)=>{const n=D.length/17,p=Math.min(n-1,Math.max(0,sec*10)),k=Math.floor(p),f=p-k,g=(r,i)=>parseInt(D[Math.min(n-1,r)*17+i],36);return Array.from({length:17},(_,i)=>g(k,i)*(1-f)+g(k+1,i)*f)};
+const bars=H=>H.map((v,i)=>{const h=Math.max(8,v),x=2+i*14,w=8,l=(i%2?-.8:.8),c=Math.min(2.8,h/3),T=18-h/2,B=18+h/2;
   return `<path fill="${v>2?'#D97757':'#5F5E5A'}" d="M${x+c+l} ${T}L${x+w-c+l} ${T}L${x+w+l/2} ${T+c}L${x+w-l/2} ${B-c}L${x+w-c-l} ${B}L${x+c-l} ${B}L${x-l/2} ${B-c}L${x+l/2} ${T+c}Z"/>`}).join('');
-function draw(now){const H=!t0?Array(15).fill(0):t1?at(END,(now-t1)/1000):at(TALK,(now-t0)/1000);
+function draw(now){const H=!t0?Array(17).fill(0):t1?at(END,(now-t1)/1000):at(TALK,(now-t0)/1000);
   wave.innerHTML=bars(H);
   raf=t0&&!(t1&&now-t1>2600)?requestAnimationFrame(draw):0}
 const speak=()=>{t0=performance.now();t1=0;if(!raf)raf=requestAnimationFrame(draw)},hush=()=>{if(t0&&!t1)t1=performance.now()};
 // final frame (motion off): a still wave mid-sentence
-wave.innerHTML=quiet?bars(at(TALK,24)):bars(Array(15).fill(0));
+wave.innerHTML=quiet?bars(at(TALK,24)):bars(Array(17).fill(0));
 
 // first frame of each box, set before it is seen so nothing flashes
 const prep={

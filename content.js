@@ -12,8 +12,8 @@ window.CONTENT = {
     button: "Download",
     free: "Free for Mac and Windows",
     // wide screens get the desktop loop, tall screens (phones, tablets held upright) the phone loop
-    desktop: { video: "media/audie-hero-desktop-v4.mp4", still: "img/audie-hero-desktop-still-v4.jpg" },
-    phone:   { video: "media/audie-hero-phone-v4.mp4",   still: "img/audie-hero-phone-still-v4.jpg" }
+    desktop: { video: "media/audie-hero-desktop-v5.mp4", still: "img/audie-hero-desktop-still-v5.jpg" },
+    phone:   { video: "media/audie-hero-phone-v5.mp4",   still: "img/audie-hero-phone-still-v5.jpg" }
   },
 
   demo: {
