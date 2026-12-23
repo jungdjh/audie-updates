@@ -60,6 +60,11 @@ img,video{display:block;max-width:100%;height:auto}
 .pause[hidden]{display:none}
 .pause svg{width:12px;height:12px}
 .pause.light{background:rgba(0,0,0,.08);color:var(--ink)}
+/* story video: the button sits just under the video, so it never covers the calendar or the titles */
+.demo .player{overflow:visible}
+.demo .player video{border-radius:inherit}
+.demo .pause{top:calc(100% + 12px);bottom:auto;right:2px;background:rgba(0,0,0,.08);color:var(--ink);backdrop-filter:none}
+.demo .cap{padding:0 52px}
 
 /* sections */
 section{position:relative;z-index:1}
