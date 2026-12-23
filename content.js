@@ -6,14 +6,17 @@ window.CONTENT = {
   macZip: "https://github.com/jungdjh/audie-updates/releases/latest/download/Audie.zip",
   winExe: "https://github.com/jungdjh/audie-updates/releases/download/windows-beta/Audie-win-Setup.exe",
 
+  // links at the top of the page
+  menu: [["How it works", "#how"], ["Watch", "#watch"], ["Questions", "#questions"], ["Privacy", "privacy.html"]],
+
   hero: {
     eyebrow: "Audie",
     headline: ["Be present.", "Leave the rest to Claude."],
     button: "Download",
     free: "A free meeting recorder for Mac and Windows",
     // wide screens get the desktop loop, tall screens (phones, tablets held upright) the phone loop
-    desktop: { video: "media/audie-hero-desktop-v5.mp4", still: "img/audie-hero-desktop-still-v5.jpg" },
-    phone:   { video: "media/audie-hero-phone-v5.mp4",   still: "img/audie-hero-phone-still-v5.jpg" }
+    desktop: { video: "media/audie-hero-desktop-v6.mp4", still: "img/audie-hero-desktop-still-v6.jpg" },
+    phone:   { video: "media/audie-hero-phone-v6.mp4",   still: "img/audie-hero-phone-still-v6.jpg" }
   },
 
   demo: {
