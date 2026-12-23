@@ -12,29 +12,14 @@ window.CONTENT = {
     button: "Download",
     free: "Free for Mac and Windows",
     // wide screens get the desktop loop, tall screens (phones, tablets held upright) the phone loop
-    desktop: { video: "media/audie-hero-desktop-v2.mp4", still: "img/audie-hero-desktop-still-v2.jpg" },
-    phone:   { video: "media/audie-hero-phone-v2.mp4",   still: "img/audie-hero-phone-still-v2.jpg" }
+    desktop: { video: "media/audie-hero-desktop-v4.mp4", still: "img/audie-hero-desktop-still-v4.jpg" },
+    phone:   { video: "media/audie-hero-phone-v4.mp4",   still: "img/audie-hero-phone-still-v4.jpg" }
   },
-
-  values: {
-    headline: ["Take Claude to every meeting."],
-    wide:  { bold: "You talk. Audie writes it down.", rest: "Start it when the meeting starts. Claude reads it when you ask.", img: "img/transcript.png", w: 1300, h: 950, phone: { img: "img/transcript-phone.png", w: 700, h: 184 }, alt: "Audie's live transcript of a made-up meeting, each line with the speaker's name and color." },
-    left:  { bold: "Never miss a word.", rest: "Who said what, with names.", img: "img/people-panel.png", w: 665, h: 360, alt: "Audie's Participants panel: Maya, Leo and Priya, each with a color and share of talk time." },
-    right: { bold: "Ask Claude mid-meeting.", rest: "The answer shows only on your screen.", img: "img/ask-claude.png", w: 880, h: 660, alt: "Claude, asked \"What did Leo say about the date?\", answers: Leo said launch is on the 12th. Screenshots are due Friday." }
-  },
-
-  // Fitness+ style: [bold, gray] pieces, in order.
-  summary: [
-    [["Works in any call, or in person.", 1], [" Zoom, Meet, Teams and FaceTime.", 0]],
-    [["Live transcript", 1], [" while the meeting is still going, with ", 0], ["a color and name", 1], [" for each voice.", 0]],
-    [["Ask Claude", 1], [" what was said, and get ", 0], ["the summary", 1], [" when it ends.", 0]],
-    [["No account.", 1], [" No Audie server.", 0]]
-  ],
 
   demo: {
     headline: "See Audie in a meeting.",
-    video: "media/audie-story.mp4",
-    poster: "img/story-poster.jpg",
+    video: "media/audie-story-v4.mp4",
+    poster: "img/story-poster-v4.jpg",
     caption: "41 seconds. A made-up meeting, recorded in Audie."
   },
 
