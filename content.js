@@ -29,7 +29,7 @@ window.CONTENT = {
   get: {
     headline: "Get Audie.",
     indie: "An independent project. Not made by Anthropic.",
-    mac:  { label: "Mac", title: "Audie for Mac", body: "Apple silicon (M1 or later), macOS 14.2 or later, about 2 GB of space.", button: "Download for Mac", note: "Version 0.5.68, 6.2 MB." },
+    mac:  { label: "Mac", title: "Audie for Mac", body: "Apple silicon (M1 or later), macOS 14.2 or later, about 2 GB of space.", button: "Download for Mac", note: "Version 0.5.69, 6.3 MB." },
     win:  { label: "Windows", title: "Audie for Windows", body: "Windows 10 or 11, 64-bit, with about 2 GB of space.", button: "Download for Windows", note: "Early beta." }
   },
 
