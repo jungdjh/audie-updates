@@ -28,7 +28,7 @@ window.CONTENT = {
 
   get: {
     headline: "Get Audie.",
-    indie: "An independent project. Not made by Anthropic.",
+    indie: "Now in early access. An independent project, not made by Anthropic.",
     mac:  { label: "Mac", title: "Audie for Mac", body: "Apple silicon (M1 or later), macOS 14.2 or later, about 2 GB of space.", button: "Download for Mac", note: "Version 0.5.69, 6.3 MB." },
     win:  { label: "Windows", title: "Audie for Windows", body: "Windows 10 or 11, 64-bit, with about 2 GB of space.", button: "Download for Windows", note: "Early beta." }
   },
@@ -41,9 +41,9 @@ window.CONTENT = {
       { q: "Do I need Claude?",
         a: "Audie records and transcribes on its own. Claude is how you ask about a meeting and get the summary. The Claude app and Claude Code read your meetings directly. With Claude on the web, Audie copies the transcript and you paste it in." },
       { q: "What does it cost?",
-        a: "Nothing, while Audie is tested with a small group." },
-      { q: "Does it work with Zoom, Meet and Teams?",
-        a: "Yes, and FaceTime on a Mac. Audie listens to what your computer plays and to your microphone. It works in any call, or in person." },
+        a: "Nothing during early access." },
+      { q: "Which meeting apps does it work with?",
+        a: "Audie records what your computer plays and your microphone, so it isn't tied to one meeting app. It's still being tested app by app." },
       { q: "Do I need to tell people I'm recording?",
         a: "Yes. Many places require everyone's consent, and your workplace may have its own rules. Audie reminds you every time you start, unless you turn the reminder off." }
     ]

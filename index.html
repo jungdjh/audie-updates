@@ -179,12 +179,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lines{padding:26px 28px 8px;display:grid;gap:18px}
 .line{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 14px}
 .av{width:38px;height:38px;border-radius:50%;background:var(--c);color:#17171a;font-weight:700;font-size:16px;display:grid;place-items:center;grid-row:span 2}
-.nm{color:var(--c);font-weight:600;font-size:15px;line-height:1.3}.tx{font-size:19px;line-height:1.35;font-weight:500}
+.nm{color:var(--c);font-weight:600;font-size:15px;line-height:1.3}.tx{font-size:19px;line-height:1.35;font-weight:500;text-wrap:balance}
 .rec{margin:14px;background:var(--panelbar);border-radius:16px;padding:12px 14px 12px 18px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 .dot{width:11px;height:11px;border-radius:50%;background:#d1403f;box-shadow:0 0 0 5px #d1403f3d;flex:none;margin:0 3px 0 2px}
 .rec svg{height:26px;width:0;flex:1 1 0;min-width:0;margin-right:10px}
 #clock{flex:none}.stop{margin-left:auto;flex:none;background:#d8454a;color:#fff;border-radius:99px;padding:6px 15px;font-size:14px;display:flex;gap:7px;align-items:center}.stop i{flex:none;width:9px;height:9px;border-radius:2px;background:#fff}
-/* names: three voices, sized by how much they talked */
+/* names: three voices, each gets a name */
 .voices{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:290px}
 .vo{display:grid;justify-items:center;flex:1 1 0;min-width:0}
 .orb{margin-top:calc(132px - var(--d));width:min(var(--d),100%);aspect-ratio:1;border-radius:50%;background:#dcdce1;display:grid;place-items:center;position:relative;overflow:hidden;transition:background .45s,transform .6s var(--ease);font-size:46px;letter-spacing:-.03em}
@@ -194,7 +194,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vo .n{position:relative;height:1.35em;width:100%;overflow:hidden;display:block;margin-top:18px;font-size:21px;font-weight:600;letter-spacing:-.01em;text-align:center}
 .vo .n span{position:absolute;inset:0;white-space:nowrap;transition:transform .55s var(--ease),opacity .35s}
 .vo .n .a{color:var(--gray);transform:translateY(-110%);opacity:0;font-size:.85em}.vo:not(.on) .n .a{transform:none;opacity:1}.vo:not(.on) .n .b{transform:translateY(110%);opacity:0}
-.vo .p{color:var(--gray);font-size:17px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:2px}
 /* ask: a photo, with the chat as glass over it */
 .photo{flex:1;min-height:330px;border-radius:20px;overflow:hidden;background:#3a3029 url(img/ask-photo.jpg) 50% 0/cover;box-shadow:0 30px 60px -28px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:16px;color:#fff}
 .photo .q{text-wrap:balance;background:rgba(255,255,255,.9);color:#1d1d1f}
@@ -220,12 +219,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* every moving box has its own pause button in the corner */
 .box{position:relative}
 .boxp{bottom:14px;right:14px;width:34px;height:34px}.boxp svg{width:11px;height:11px}
-.any .boxp{position:relative;bottom:auto;right:auto;margin:26px auto 0}
+.any .boxp{bottom:22px;right:22px}
 .any{padding:150px 0;text-align:center}
 .any .big{font-size:clamp(44px,9vw,120px);line-height:1.08;letter-spacing:-.045em;font-weight:700}
-.roll{display:block;height:1.16em;overflow:hidden;position:relative;color:var(--btn)}
-.roll span{position:absolute;inset:0;transition:transform .7s var(--ease),opacity .45s}
-.roll .gone{transform:translateY(-105%);opacity:0}.roll .next{transform:translateY(105%);opacity:0}
+.any .hot{display:block;color:var(--btn)}
+#wave2{display:block;width:100%;max-width:1072px;margin-left:auto;margin-right:auto;height:clamp(110px,15vw,190px);margin-top:64px}
 .any small{display:block;margin-top:26px;font-size:clamp(18px,2.2vw,24px);font-weight:600;color:var(--gray);letter-spacing:-.01em}
 .after{padding-bottom:140px}
 .after .box.wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
@@ -238,13 +236,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .go{display:inline-flex;align-items:center;min-height:56px;padding:0 34px;border-radius:99px;background:var(--btn);color:#fff;font-weight:600;font-size:19px;text-decoration:none}
 .go:hover{background:#A84A12}.card .ver{color:var(--gray);font-size:14px;margin-top:14px}
 .alt{margin-top:22px;min-height:44px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#0003}
-@media (prefers-reduced-motion:reduce){.r,.w,.slide,.orb,.orb b,.vo .n span,.roll span{transition:none!important}.think i{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.r,.w,.slide,.orb,.orb b,.vo .n span{transition:none!important}.think i{animation:none!important}}
 @media(max-width:900px){.box.wide,.after .box.wide{grid-template-columns:minmax(0,1fr);gap:30px}.after .box.wide p{order:-1}}
 @media(max-width:760px){.values{padding:72px 0 24px}.grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:44px}.box{padding:30px 22px;gap:26px;border-radius:24px}.box.wide,.after .box.wide{grid-template-columns:minmax(0,1fr);gap:26px;padding:30px 22px}.box.wide p{font-size:22px}.after .box.wide p{order:-1}
 .lines{padding:22px 18px 4px}.tx{font-size:17px}.line{gap:0 12px}.rec{margin:12px}.any{padding:96px 0}.after{padding-bottom:84px}.get{padding:84px 0 90px}.card{padding:38px 22px 32px}.card h3{font-size:28px}}
 @media(max-width:760px){.box,.box.wide,.after .box.wide{padding-bottom:62px}.q{font-size:16px}.photo .ans,.say{font-size:17px}.voices{min-height:0;padding:6px 0 4px}.orb{margin-top:0}.orb{font-size:34px}.vo .n{font-size:18px}
 .scene{padding:0 0 92px}.slide{padding:22px 20px 34px;border-radius:16px}.slide>b{font-size:22px}.tl{margin-top:22px}.tl span{font-size:13px}.tl em{font-size:25px}.tl i{width:13px;height:13px;margin-bottom:6px}.tl::before{top:5px}.say{width:92%}}
 @media(max-width:480px){.lines+.rec,.rec{gap:9px;padding:11px 10px 11px 12px;margin:10px}.rec .stop{font-size:0;padding:9px;gap:0}.rec .stop i{width:11px;height:11px}}
+/* the slide sits in a deck window; Claude's answer is a flagged catch */
+.deck{padding:0;overflow:hidden;background:#2b2b2e}
+.tb{height:36px;display:flex;align-items:center;gap:7px;padding:0 15px;color:#c7c7cc;font-size:14px;font-weight:500}.tb i{width:10px;height:10px;border-radius:50%;background:#5a5a5e}.tb span{margin-left:9px}
+.dk{display:grid;grid-template-columns:104px minmax(0,1fr)}
+.th{padding:10px 12px;display:grid;gap:11px;align-content:start}.th u{display:grid;gap:5px;background:#fff;opacity:.4;border-radius:5px;padding:9px 8px;height:50px;align-content:start;text-decoration:none}.th u i{height:4px;border-radius:2px;background:#b0b0b6}.th u i:first-child{width:60%;background:#77777c}.th u i:last-child{width:75%}
+.th .cur{opacity:1;outline:2.5px solid var(--clay);outline-offset:2px}.th .cur i:nth-child(2){background:var(--clay)}
+.pg{background:#fff;padding:26px 28px 74px;min-width:0}.pg small{display:block;font-size:17px;font-weight:600;color:var(--gray)}.pg b{display:block;font-size:clamp(34px,4.6vw,58px);line-height:1.1;letter-spacing:-.045em;color:var(--btn);white-space:nowrap}
+.pg .tl{margin-top:24px}.pg .tl em{font-size:25px}.pg .tl span{font-size:14px}
+@media(max-width:760px){.dk{grid-template-columns:62px minmax(0,1fr)}.th{padding:8px 9px;gap:9px}.th u{height:32px;padding:6px 5px;gap:3px}.th u i{height:3px}.tb{height:30px;font-size:12px}.pg{padding:16px 15px 40px}.pg small{font-size:14px}.pg b{font-size:clamp(27px,8.4vw,44px)}.pg .tl{margin-top:16px}.pg .tl span{font-size:11.5px}.pg .tl em{font-size:19px}}
+@media(max-width:760px){.slide.deck{padding:0}.pg b{font-size:clamp(24px,7.6vw,44px)}}
 </style>
 </head>
 <body>
@@ -272,46 +280,54 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <h2 class="h2 up">Take Claude to every meeting.</h2>
   <div class="grid">
     <div class="box wide" id="talk">
-      <p><b>You talk. Audie writes it down.</b> Start it when the meeting starts. Claude reads it when you ask.</p>
-      <div class="panel stage" role="img" aria-label="Audie's live transcript: Maya asks for the screenshots by Friday, Leo says yes and that they launch on the 12th, Priya says help articles by the 9th.">
+      <p><b>You talk. Audie listens.</b> Press record, or just tell Claude to start. Claude follows along.</p>
+      <div class="panel stage" role="img" aria-label="Audie's live transcript: Maya asks for the launch assets by Friday, Leo says yes and that they are still launching on the 12th, Priya says the help articles will be ready by the 9th.">
         <div class="lines" aria-hidden="true">
-          <div class="line" style="--c:var(--maya)"><span class="av r">M</span><span class="nm r">Maya</span><span class="tx">Can we have the screenshots by Friday?</span></div>
-          <div class="line" style="--c:var(--leo)"><span class="av r">L</span><span class="nm r">Leo</span><span class="tx">Yes. We launch on the 12th.</span></div>
-          <div class="line" style="--c:var(--priya)"><span class="av r">P</span><span class="nm r">Priya</span><span class="tx">Help articles by the 9th, then.</span></div>
+          <div class="line" style="--c:var(--maya)"><span class="av r">M</span><span class="nm r">Maya</span><span class="tx">Can we have the launch assets by Friday?</span></div>
+          <div class="line" style="--c:var(--leo)"><span class="av r">L</span><span class="nm r">Leo</span><span class="tx">Yes, and we’re still launching on the 12th.</span></div>
+          <div class="line" style="--c:var(--priya)"><span class="av r">P</span><span class="nm r">Priya</span><span class="tx">Then the help articles will be ready by the 9th.</span></div>
         </div>
         <div class="rec" aria-hidden="true"><i class="dot"></i><span id="clock">00:00:12</span><svg id="wave" viewBox="0 0 390 36" preserveAspectRatio="xMidYMid meet"></svg><span class="stop"><i></i>Stop</span></div>
       </div>
     </div>
     <div class="box" id="names">
-      <p><b>Never miss a word.</b> Who said what, with names.</p>
-      <div class="stage voices" role="img" aria-label="Three voices get their names: Maya 38%, Leo 36% and Priya 26% of the talk time.">
-        <div class="vo on" style="--c:var(--maya);--d:132px" aria-hidden="true"><span class="orb"><b>?</b><b>M</b></span><span class="n"><span class="a">Speaker 1</span><span class="b">Maya</span></span><span class="p">38%</span></div>
-        <div class="vo on" style="--c:var(--leo);--d:126px" aria-hidden="true"><span class="orb"><b>?</b><b>L</b></span><span class="n"><span class="a">Speaker 2</span><span class="b">Leo</span></span><span class="p">36%</span></div>
-        <div class="vo on" style="--c:var(--priya);--d:104px" aria-hidden="true"><span class="orb"><b>?</b><b>P</b></span><span class="n"><span class="a">Speaker 3</span><span class="b">Priya</span></span><span class="p">26%</span></div>
+      <p><b>Who said what, by name.</b></p>
+      <div class="stage voices" role="img" aria-label="Three voices get their names: Maya, Leo and Priya.">
+        <div class="vo on" style="--c:var(--maya);--d:132px" aria-hidden="true"><span class="orb"><b>?</b><b>M</b></span><span class="n"><span class="a">Speaker 1</span><span class="b">Maya</span></span></div>
+        <div class="vo on" style="--c:var(--leo);--d:126px" aria-hidden="true"><span class="orb"><b>?</b><b>L</b></span><span class="n"><span class="a">Speaker 2</span><span class="b">Leo</span></span></div>
+        <div class="vo on" style="--c:var(--priya);--d:104px" aria-hidden="true"><span class="orb"><b>?</b><b>P</b></span><span class="n"><span class="a">Speaker 3</span><span class="b">Priya</span></span></div>
       </div>
     </div>
     <div class="box" id="ask">
-      <p><b>Ask Claude mid-meeting.</b> The answer shows only on your screen.</p>
-      <div class="stage photo" role="img" aria-label="Nora leans over her laptop in a meeting. She asks Claude what Leo said about the date, and Claude answers on her screen: Leo said launch is on the 12th. Screenshots are due Friday.">
+      <p><b>Ask Claude mid-meeting.</b> Claude answers in your chat. Only you can see it.</p>
+      <div class="stage photo" role="img" aria-label="Nora leans over her laptop in a meeting. She asks Claude what Leo said about the date, and Claude answers on her screen: Leo said launch is on the 12th. Launch assets are due Friday.">
         <div class="q r" aria-hidden="true">What did Leo say about the date?</div>
-        <div class="ans" aria-hidden="true"><h3>Claude</h3><span class="think" hidden><i></i><i></i><i></i></span><span class="t">Leo said launch is on the 12th. Screenshots are due Friday.</span></div>
+        <div class="ans" aria-hidden="true"><h3>Claude</h3><span class="think" hidden><i></i><i></i><i></i></span><span class="t">Leo said launch is on the 12th. Launch assets are due Friday.</span></div>
       </div>
     </div>
   </div>
 </div></section>
 
 <section class="any" id="any"><div class="wrap">
-  <p class="big">Works in <span class="roll" id="roll"><span>any meeting.</span></span></p>
-  <small>On a call or in the room. No account to set up.</small>
-</div></section>
+  <p class="big">Recorded on <span class="hot">your computer.</span></p>
+  <small>And it stays there.</small>
+</div>
+  <svg id="wave2" aria-hidden="true"></svg>
+</section>
 
 <section class="after"><div class="wrap">
   <div class="box wide" id="show">
-    <div class="stage scene" role="img" aria-label="A slide says launch is on the 14th. Claude answers: The slide says the 14th, but Leo just said the 12th.">
-      <div class="slide" aria-hidden="true"><b>Launch plan</b><div class="tl"><span><i></i>Articles<em>9th</em></span><span><i></i>Final check<em>11th</em></span><span class="hot"><i></i>Launch<em>14th</em></span></div></div>
-      <div class="say r" aria-hidden="true"><h3>Claude</h3><span class="think" hidden><i></i><i></i><i></i></span><span class="t">The slide says the 14th, but Leo just said the 12th.</span></div>
+    <div class="stage scene" role="img" aria-label="A slide in a deck says the launch is December 14. Claude flags it: Heads up: the slide says the 14th, but Leo said the 12th.">
+      <div class="slide deck" aria-hidden="true">
+        <div class="tb"><i></i><i></i><i></i><span>Launch review.pptx</span></div>
+        <div class="dk">
+          <div class="th"><u><i></i><i></i><i></i></u><u><i></i><i></i><i></i></u><u class="cur"><i></i><i></i><i></i></u><u><i></i><i></i><i></i></u></div>
+          <div class="pg"><small>Launch plan</small><b>December 14</b><div class="tl"><span><i></i>Articles<em>9th</em></span><span><i></i>Final check<em>11th</em></span><span class="hot"><i></i>Launch<em>14th</em></span></div></div>
+        </div>
+      </div>
+      <div class="say r" aria-hidden="true"><h3>Claude</h3><span class="think" hidden><i></i><i></i><i></i></span><span class="t">Heads up: the slide says the 14th, but Leo said the 12th.</span></div>
     </div>
-    <p><b>Show Claude what you see.</b> Drop in a screenshot or a name. Claude adds it to what it heard.</p>
+    <p><b>Show Claude what you see.</b> Drop in a screenshot. Claude adds it to what it heard.</p>
   </div>
 </div></section>
 
@@ -406,7 +422,7 @@ const TALLNESS=[34,22,22,32,34,24,20,30,34,28,16,28,34,30,18,26];   // bar heigh
 const wave=$('#wave');let t0=0,t1=0,raf=0,N=17;
 const read=(S,s,loop)=>{const p=s*10,k=Math.floor(p),f=p-k,g=i=>parseInt(S[loop?i%S.length:i]??'0',36);const x=g(k),y=g(k+1);return x&&y?x*(1-f)+y*f:f<.5?x:y};
 const loud=now=>!t0||now<t0?0:t1&&now>=t1?read(FADE,(now-t1)/1000):read(LOUD,(now-t0)/1000,true);
-const bars=lv=>Array.from({length:N},(_,i)=>{const j=N-1-i,v=lv(j),h=v<2?8:Math.max(8,8+(TALLNESS[(16-j%16)%16]-8)*(v-8)/26),x=2+i*14,w=8,l=(i%2?-.8:.8),c=Math.min(2.8,h/3),T=18-h/2,B=18+h/2;
+const bars=(lv,n=N)=>Array.from({length:n},(_,i)=>{const j=n-1-i,v=lv(j),h=v<2?8:Math.max(8,8+(TALLNESS[(16-j%16)%16]-8)*(v-8)/26),x=2+i*14,w=8,l=(i%2?-.8:.8),c=Math.min(2.8,h/3),T=18-h/2,B=18+h/2;
   return `<path fill="${v<2?'#5F5E5A':'#D97757'}" d="M${x+c+l} ${T}L${x+w-c+l} ${T}L${x+w+l/2} ${T+c}L${x+w-l/2} ${B-c}L${x+w-c-l} ${B}L${x+c-l} ${B}L${x-l/2} ${B-c}L${x+l/2} ${T+c}Z"/>`}).join('');
 const paint=now=>{wave.innerHTML=quiet?bars(j=>24+8*Math.sin(j)):bars(j=>loud(now-j*50))};   // motion off: a still wave mid-sentence
 function draw(now){paint(now);raf=t0&&!(t1&&now-t1>1400+N*50)?requestAnimationFrame(draw):0}
@@ -417,12 +433,16 @@ new ResizeObserver(fit).observe(wave);fit();
 // first frame of each box
 const prep={
  talk:()=>{rest();paint(0);$$('#talk .line').forEach(l=>{off($$('.r',l));off(split($('.tx',l)))});$('#clock').textContent='00:00:00'},
- names:()=>$$('#names .vo').forEach(p=>{p.classList.remove('on');$('.p',p).textContent='0%'}),
+ names:()=>$$('#names .vo').forEach(p=>p.classList.remove('on')),
  ask:()=>{off($('#ask .q'));$('#ask .ans').classList.add('r');off($('#ask .ans'));off(split($('#ask .t')))},
  any:()=>{},
  show:()=>{off($('#show .slide'),$('#show .say'));off(split($('#show .t')))}
 };
-const WORDS=['Zoom.','Google Meet.','Teams.',...(/Windows/.test(navigator.userAgent)?[]:['FaceTime.']),'the room.','any meeting.'];
+// the wide wave under "Recorded on your computer.": the same bars and loudness, edge to edge
+const wave2=$('#wave2');let N2=60,run2=30,last2=0,go2=()=>false;
+const paint2=()=>{wave2.innerHTML=bars(j=>Math.max(9,read(LOUD,run2-j*.05+N2*.05,true)),N2)};
+const fit2=()=>{const h=wave2.clientHeight||150;N2=Math.max(7,Math.floor(wave2.clientWidth/h*36/14));wave2.setAttribute('viewBox',`0 0 ${N2*14-2} 36`);wave2.setAttribute('preserveAspectRatio','xMidYMid meet');paint2()};
+new ResizeObserver(fit2).observe(wave2);fit2();
 const reply=async b=>{const th=$('.think',b);th.hidden=false;await wait(1000);th.hidden=true;for(const x of split($('.t',b))){on(x);await wait(75)}};
 const play={
  talk:async()=>{const L=$$('#talk .line'),clock=$('#clock');let n=0;const tick=()=>clock.textContent='00:00:'+String(n).padStart(2,'0');tick();
@@ -430,18 +450,16 @@ const play={
   for(const l of L){n+=1;tick();if(l===L[0])speak();on($$('.r',l));await wait(280);
     let i=0;for(const x of split($('.tx',l))){on(x);await wait(150);if(++i%4==0){n++;tick()}}
     await wait(l===L[2]?0:560)}hush()},
- names:async()=>{const P=$$('#names .vo'),v=[38,36,26];
-  await wait(350);for(let k=1;k<=24;k++){const e=1-Math.pow(1-k/24,3);P.forEach((p,i)=>$('.p',p).textContent=Math.round(v[i]*e)+'%');await wait(32)}
+ names:async()=>{const P=$$('#names .vo');await wait(500);
   for(const p of P){await wait(420);p.classList.add('on')}},
  ask:async()=>{const b=$('#ask');await wait(700);on($('.q',b));await wait(650);on($('.ans',b));await reply(b)},
- any:async()=>{const r=$('#roll');
-  for(const x of WORDS){const a=r.lastElementChild,b=document.createElement('span');b.textContent=x;b.className='next';r.append(b);void b.offsetWidth;a.className='gone';b.className='';await wait(980);a.remove()}},
+ any:async()=>{last2=performance.now();while(go2()){await new Promise(requestAnimationFrame);const n=performance.now();run2+=Math.min(.1,(n-last2)/1000);last2=n;paint2()}},
  show:async()=>{const b=$('#show');await wait(450);on($('.slide',b));await wait(900);on($('.say',b));await reply(b)}
 };
 // Boxes loop while they are on screen: play, hold the finished picture, fade, play again. Each has its own pause button.
 // The two boxes that sit side by side take turns, so only one moves at a time.
 if(!quiet){
-  let wake=[];const paused=new Set(),seen=new Set(),spot={};
+  let wake=[];const paused=new Set(),seen=new Set(),spot={};go2=()=>!paused.has('any')&&seen.has('any')&&!document.hidden;
   const poke=()=>{wake.forEach(f=>f());wake=[]};
   const until=async id=>{while(paused.has(id)||document.hidden||!seen.has(id))await new Promise(f=>wake.push(f))};
   const io2=new IntersectionObserver(es=>{es.forEach(e=>{const id=e.target.dataset.play;e.isIntersecting?seen.add(id):seen.delete(id)});poke()},{threshold:.6});
@@ -451,13 +469,13 @@ if(!quiet){
   // in a pair, a paused box is skipped, so the other one keeps going
   const loop=async(ids,hold)=>{for(let k=0;;k++)for(const id of ids){if(ids.length>1&&paused.has(id)&&ids.some(x=>!paused.has(x)))continue;await until(id);await once(id,k>0||id==='ask'&&ids.length>1);await wait(hold)}};
   const pair=matchMedia('(min-width:761px)').matches;
-  loop(['talk'],4000);loop(['any'],4000);loop(['show'],4500);
+  loop(['talk'],4000);loop(['any'],0);loop(['show'],4500);
   if(pair)loop(['names','ask'],2200);else{loop(['names'],4000);loop(['ask'],4500)}
   ['talk','names','show',...(pair?[]:['ask'])].forEach(id=>prep[id]());
-  const NAME={talk:'transcript',names:'names',ask:'question',any:'meeting list',show:'slide'};
+  const NAME={talk:'transcript',names:'names',ask:'question',any:'wave',show:'slide'};
   Object.keys(play).forEach(id=>{const b=document.createElement('button');b.className='pause light boxp';
     const face=()=>{const p=paused.has(id);b.innerHTML=p?PLAY:PAUSE;b.setAttribute('aria-label',(p?'Play':'Pause')+' the '+NAME[id]+' animation')};face();
-    b.onclick=()=>{paused.has(id)?paused.delete(id):paused.add(id);face();poke()};(id==='any'?$('#any .wrap'):$('#'+id)).append(b)});
+    b.onclick=()=>{paused.has(id)?paused.delete(id):paused.add(id);face();poke()};$('#'+id).append(b)});
 }
 
 // download: show the computer this page is open on, with a link to the other one. Phones: say to open it on a computer.
